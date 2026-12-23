@@ -64,6 +64,12 @@ model was changed. The reasons for each change are in
   issues is stated with dates. The issue for the FOSSR BDI ontology has not been
   filed.
 
+- **Audit codings.** The desire of the BDI Ontology is a state, as opposed to a
+  process, instead of a state with a causal role. Its content and what it rules out
+  are recorded. The category of `sumo:desires` is recorded as not attributable. Two
+  new entries for Toyoshima, Barton and Grenier (2020). See the recoding log in
+  `audit/CRITERIA.md`.
+
 ### Deprecated
 
 Each term has a replacement, given by `dct:isReplacedBy`.

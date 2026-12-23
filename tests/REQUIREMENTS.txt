@@ -4,16 +4,16 @@
 [PASS] NFR3 positions name their evidence, theories their source
 [PASS] NFR4 no theory is imposed
 [FAIL] NFR5 identifiers persist: no page for /0.3.0, /0.4.0, /audit/0.4.0, /commitments/0.3.0, /commitments/0.4.0, /theories, /theories/0.4.0
-[FAIL] CQ1 position of a term, with the evidence: BDI Desire, category: expected a state as opposed to a process, got 'category takes desire as state type occupying a causal role'
-[FAIL] CQ2 open axes, and who left them open: Toyoshima et al. leave the content open and say so; no such row
+[PASS] CQ1 position of a term, with the evidence
+[PASS] CQ2 open axes, and who left them open
 [PASS] CQ3 positions of OntoDesire itself: 60 axioms examined, 17 positions declared
 [PASS] CQ4 comparison of two terms
 [PASS] CQ5 positions that cannot both hold: 6 pairs cannot both hold: DirectedAttention-HedonicDispositional, DirectedAttention-SimpleActionDispositional, DirectedAttention-SophisticatedActionDispositional, HedonicDispositional-HedonicNeural, HedonicNeural-SimpleActionDispositional, HedonicNeural-SophisticatedActionDispositional
-[FAIL] CQ6 theories that an ontology rules out: recorded in the audit: nothing; derived: DoxasticStateCategory, MentalProcessCategory
+[PASS] CQ6 theories that an ontology rules out: without the assumption: DesireAsBeliefInGood; with it, also: DirectedAttention, HedonicNeural
 [PASS] CQ7 constitutive aspects, and theories that share them
 [PASS] CQ8 what a desire is under a theory, and its class: 12 theories, one class each
 [PASS] CQ9 objections and answers
 [PASS] CQ10 whose the desire is, and what it is about
 [PASS] CQ11 standing or occurrent
 [PASS] CQ12 for its own sake or as a means
-13 of 17 pass
+16 of 17 pass

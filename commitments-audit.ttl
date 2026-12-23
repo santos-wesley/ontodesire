@@ -9,37 +9,28 @@
 ##################################################################
 # OntoDesire audit file (v0.4.0)
 #
-# Reconstructed theoretical commitments of existing ontologies
-# that represent desire or cognate conative states, expressed
-# with the OntoDesire commitments vocabulary. All commitments
-# below are RECONSTRUCTED BY THE AUDITORS from the sources'
-# published definitions and axioms; none is declared by the
-# source ontology itself (UFO-C's categorial commitment, declared
-# in its publications, is the partial exception). Evidence
-# strings quote the source.
+# What existing ontologies that represent desire, or a state close
+# to it, assume about it, expressed with the OntoDesire commitments
+# vocabulary. The attributions are RECONSTRUCTED by the author of
+# OntoDesire from the published definitions and axioms of the
+# sources. Where a source states a position itself,
+# odsr:declaredBySourceOn says so, and where its authors say that
+# they leave a question open, odsr:deliberatelyUncommittedOn does.
+# Evidence strings quote the source.
 #
-# RECONSTRUCTION CRITERIA (full statement: audit/CRITERIA.md):
-#   C1 (theory family): attributable only if the source's text or
-#      axioms IDENTIFY desire itself with the family's
-#      characteristic mark (definitional identification), not
-#      merely describe a role, scope, or an associated state.
-#   C2 (content stance): attributable only if the source's axioms
-#      or definitions fix the content kind of the term.
-#   C3 (categorial stance): attributable only if the term's
-#      placement in the source's own taxonomy, or its explicit
-#      definition, fixes an ontological category.
-#   Outcomes: attributable / not attributable / declared-by-source.
-#   Every attribution carries verbatim quoted evidence.
-#
-# v0.3.0 recoding note: under C1, the v0.2.0 essence-level
-# attributions to MFOEM (pleasure-based) and FOSSR-BDI
-# (action-based) were RETRACTED as not attributable: in both
-# cases the quoted text characterizes, respectively, the feeling
-# of desire and desire's functional role in an agent
-# architecture -- readings compatible with several essence-level
-# theories. That the published definitions UNDERDETERMINE the
-# essence-level commitment is itself the sharpest form of the
-# transparency gap this resource addresses.
+# CRITERIA (full statement, and the log of what changed between
+# versions: audit/CRITERIA.md):
+#   C1 (theory family): attributable only if the source says what
+#      desire itself is in the terms of one family. A role, a
+#      decision about scope or an associated state is not enough.
+#   C2 (content): attributable only if the source's axioms or
+#      definitions fix the content kind of the term.
+#   C3 (category): attributable only if the term's placement in the
+#      source's own taxonomy, or its explicit definition, fixes a
+#      category. A superclass that is merely called "mental state",
+#      or a description of what desires do, is not enough.
+#   Exclusions (odsr:rulesOut): only from axioms, and derived again
+#      by a reasoner (tests/run_requirements.py, CQ6).
 #
 # PROVENANCE CONVENTION:
 #   - File-audited entries use the source's own published IRIs.
@@ -79,7 +70,7 @@ obo:MFOEM_000220
     odsr:commitsToContentStance odsr:StateOfAffairsContent ;
     odsr:commitsToCategorialStance odsr:OccurrentAffectiveEpisodeCategory ;
     odsr:noAttributableCommitmentOn odsr:FamilyAxis ;
-    odsr:commitmentEvidence "feeling of desire: 'A subjective affective feeling that involves attraction to an imagined state of affairs.' Subclasses distinguish anticipated pleasure (feeling of want, MFOEM:000221) from anticipated relief from discomfort (feeling of need, MFOEM:000222). Taxonomic placement (grounds of the categorial coding): MFOEM:000220 rdfs:subClassOf MFOEM:000006 'subjective affective feeling'." ;
+    odsr:commitmentEvidence "feeling of desire: 'A subjective affective feeling that involves attraction to an imagined state of affairs.' Subclasses distinguish anticipated pleasure (feeling of want, MFOEM:000221) from anticipated relief from discomfort (feeling of need, MFOEM:000222). Taxonomic placement (grounds of the categorial coding): MFOEM:000220 rdfs:subClassOf MFOEM:000006 'subjective affective feeling', which is under MFOEM:000195 'affective process', MF:0000020 'mental process' and BFO:0000015 'process'." ;
     odsr:commitmentNote "Undeclared. Content stance and categorial stance attributable, REFERENT-SCOPED (criteria C2/C3): they code the content kind and category the source fixes for this term's referent -- the feeling of desire -- not a thesis about desire in general. Essence-level family NOT attributable under criterion C1 (retracted from v0.2.0): the definition characterizes the feeling of desire, not desire itself; representing only the feeling is a scope decision of an emotion ontology, and a pleasure-based theory of desire's essence, though suggested by the pleasure/relief subclass split, cannot be established from the source's text." .
 
 #### Mental Functioning Ontology (MF) -- file-audited ####
@@ -95,17 +86,19 @@ obo:MF_0000045
 
 sumo:desires
     odsr:commitsToContentStance odsr:StateOfAffairsContent ;
-    odsr:noAttributableCommitmentOn odsr:FamilyAxis ;
-    odsr:commitmentEvidence "(instance desires PropositionalAttitude) (domain desires 1 CognitiveAgent) (domain desires 2 Formula); wants is an ObjectAttitude, and (=> (and (wants ?AGENT ?OBJ) (instance ?OBJ Object)) (desires ?AGENT (possesses ?AGENT ?OBJ)))." ;
-    odsr:commitmentNote "Undeclared. SUMO takes an explicit side on the content axis and reduces object-desire to a propositional desire about possession -- precisely the disambiguation the philosophical literature rejects for cases like Nora's tea, where the likely satisfier is drinking soon, not possessing. No essence-level commitment is attributable: the axioms fix content and inferential role, not what desiring essentially is. Maintainer response (A. Pease, ontologyportal/sumo#614, 2026-08-21; issue closed 2026-09-24), quoted: 'the formulas are primary [...] The meaning of wants and desires are contained in the formulas, and are not merely implicit in their labels. [...] that's what 'desires' supports - one can express an entire formula, rather than an attitude towards an object.' The response is consistent with the content coding. It does not address the possession bridge axiom or the essence-level outcome." .
+    odsr:noAttributableCommitmentOn odsr:FamilyAxis , odsr:CategorialStanceAxis ;
+    odsr:commitmentEvidence "(instance desires PropositionalAttitude) (domain desires 1 CognitiveAgent) (domain desires 2 Formula). Documentation: '(desires ?AGENT ?FORMULA) means that ?AGENT wants to bring about the state of affairs expressed by ?FORMULA.' wants is an ObjectAttitude, and (=> (and (wants ?AGENT ?OBJ) (instance ?OBJ Object)) (desires ?AGENT (possesses ?AGENT ?OBJ)))." ;
+    odsr:commitmentNote "Undeclared. SUMO takes an explicit side on the content axis and reduces the desire for an object to a desire to possess it. The philosophical literature finds this too narrow for cases like Nora's tea, where what would satisfy the desire is to drink the tea soon, and not to possess it. Category NOT attributable: desires is a relation between an agent and a formula, and nothing says what kind of thing the desire itself is. Theory NOT attributable: the axioms fix the content and what follows from it, and the documentation explains desiring by wanting. Maintainer response (A. Pease, ontologyportal/sumo#614, 2026-08-21; issue closed 2026-09-24), quoted: 'the formulas are primary [...] The meaning of wants and desires are contained in the formulas, and are not merely implicit in their labels. [...] that's what 'desires' supports - one can express an entire formula, rather than an attitude towards an object.' The response is consistent with the content coding. It does not address the axiom about possession or the theory." .
 
 #### BDI Ontology (FOSSR) -- file-audited ####
 
 bdi:Desire
-    odsr:commitsToCategorialStance odsr:CausalRoleStateCategory ;
+    odsr:commitsToContentStance odsr:StateOfAffairsContent ;
+    odsr:commitsToCategorialStance odsr:StateNotProcessCategory ;
+    odsr:rulesOut odsr:MentalProcessCategory , odsr:DoxasticStateCategory ;
     odsr:noAttributableCommitmentOn odsr:FamilyAxis ;
-    odsr:commitmentEvidence "'The Desire class represents a motivational mental state of an agent [...] unlike intentions, they do not imply a commitment to act. Desires serve as the driving force behind an agent's decision-making process.' Axioms: Desire rdfs:subClassOf MentalState, [isMotivatedBy some Belief], [hasPart only Desire], [isDesireOf exactly 1 Agent]; the ontology separately models DesireProcess (a MentalProcess) and DesireProcessing activities that modify Desire states." ;
-    odsr:commitmentNote "Undeclared. Categorial stance attributable: desire is a MentalState characterized by its causal-functional role in the agent's decision-making architecture, and the separate Desire/DesireProcess state-process split corroborates the state-type coding. Essence-level family NOT attributable under criterion C1 (retracted from v0.2.0): a Bratman-style motivational-role description is compatible with action-based, holistic, and other essence-level readings; the definition does not identify desire with any characteristic mark. Observed outside the C1-C3 axes: the axiom [isMotivatedBy some Belief] makes every desire belief-motivated -- a substantive formation-level commitment (contestable for basic/instinctual desires) recorded here for the maintainers' attention." .
+    odsr:commitmentEvidence "Category: Desire rdfs:subClassOf MentalState; MentalProcess owl:disjointWith MentalState. Content: MentalState rdfs:subClassOf MentalEntity; MentalEntity rdfs:subClassOf [refersTo some WorldState]; refersTo rdfs:range WorldState, described as what 'links a MentalEntity (e.g. belief, desire, intention) to the WorldState it is about'. Rules out a mental process: MentalProcess owl:disjointWith MentalState. Rules out a belief: owl:AllDisjointClasses ( Belief Desire Intention ). Definition: 'The Desire class represents a motivational mental state of an agent [...] unlike intentions, they do not imply a commitment to act. Desires serve as the driving force behind an agent's decision-making process.'" ;
+    odsr:commitmentNote "Undeclared. Category: a state, as opposed to a process, because the ontology separates the two by an axiom. It also has a class for the processes that form and change desires (DesireProcess). Theory NOT attributable under C1: the definition says what desires do in the decisions of an agent, and not that this is what makes a state a desire. The exclusions are derived again by a reasoner. That the ontology also rules out every theory on which a desire is a process needs a further assumption, that such processes are among its mental processes (audit/bridges/fossr-bdi-assumption.ttl). Outside the axes: by the axiom [isMotivatedBy some Belief], every desire is motivated by a belief, which can be contested for basic desires. It is recorded here for the maintainers." .
 
 #### UFO-C -- paper-based (proxy IRI; commitments from publications, not files) ####
 
@@ -118,3 +111,26 @@ odsr:proxy-UFOC-Desire a owl:NamedIndividual ;
     odsr:noAttributableCommitmentOn odsr:FamilyAxis ;
     odsr:commitmentEvidence "UFO-C: desire is a mental moment inhering in an agent, referring to 'the world as the agent would like it to be'; all mental moments have propositional content (Guizzardi et al., 2022; Guizzardi et al., 2020)." ;
     odsr:commitmentNote "Partially declared by the source: the categorial commitment (moment/trope) is explicit and argued for in the publications; the essence-level question is not raised. Proxy IRI minted in the OntoDesire namespace because UFO-C's desire concept has no published OWL IRI; see the provenance convention in the header." .
+
+#### Toyoshima, Barton and Grenier (2020) -- paper-based (proxy IRIs) ####
+# Two entries, because the paper distinguishes two things that are called desire.
+
+odsr:proxy-Toyoshima2020-DispositionalDesire a owl:NamedIndividual ;
+    rdfs:label "proxy for dispositional desire in Toyoshima et al. (no published OWL file)"@en ;
+    dct:source "Toyoshima, Barton and Grenier (2020), Foundations for an ontology of belief, desire and intention, FOIS 2020, 140-154, doi:10.3233/FAIA200667" ;
+    odsr:commitsToCategorialStance odsr:DispositionCategory ;
+    odsr:declaredBySourceOn odsr:CategorialStanceAxis ;
+    odsr:deliberatelyUncommittedOn odsr:ContentStanceAxis ;
+    odsr:noAttributableCommitmentOn odsr:FamilyAxis ;
+    odsr:commitmentEvidence "Category: 'Dispositional desire: A disposition that can be realized in an occurrent desire' (p. 144). Content: 'Note that we remain neutral on the object of desire' (p. 148); 'it is highly contentious whether desire is a \"propositional attitude\" as well' (p. 152)." ;
+    odsr:commitmentNote "The category is stated and argued for in the paper, and the content is left open by its authors. Theory NOT attributable under C1: a dispositional desire is characterized by the occurrent desire that realizes it, which is in turn a process of 'wanting', and wanting is not the mark of any family. The authors compare their framework with three theories (pp. 148-150). They say that their axiom (DesO), 'Dispositional desire SubClassOf (realized_in only Occurrent desire)' (p. 146), would have to be rejected under the pleasure-based theory and under some versions of the action-based one. This is not recorded with rulesOut, because there is no published file from which a reasoner could derive it." .
+
+odsr:proxy-Toyoshima2020-OccurrentDesire a owl:NamedIndividual ;
+    rdfs:label "proxy for occurrent desire in Toyoshima et al. (no published OWL file)"@en ;
+    dct:source "Toyoshima, Barton and Grenier (2020), Foundations for an ontology of belief, desire and intention, FOIS 2020, 140-154, doi:10.3233/FAIA200667" ;
+    odsr:commitsToCategorialStance odsr:MentalProcessCategory ;
+    odsr:declaredBySourceOn odsr:CategorialStanceAxis ;
+    odsr:deliberatelyUncommittedOn odsr:ContentStanceAxis ;
+    odsr:noAttributableCommitmentOn odsr:FamilyAxis ;
+    odsr:commitmentEvidence "Category: 'Occurrent desire: A mental process of wanting something to be the case' (p. 144). Content: 'Note that we remain neutral on the object of desire' (p. 148); 'it is highly contentious whether desire is a \"propositional attitude\" as well' (p. 152)." ;
+    odsr:commitmentNote "The category is stated and argued for in the paper. Taken alone, the phrase 'something to be the case' would suggest that desires are for states of affairs. The authors say that they take no position on this, so the axis is recorded as left open. Theory NOT attributable under C1, as for dispositional desire." .

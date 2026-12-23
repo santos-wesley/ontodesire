@@ -130,3 +130,14 @@ attribution.
 | sumo:desires | StateOfAffairsContent | unchanged (+ explicit "essence not attributable") | Already conforming. |
 | bdi:Desire | ActionBasedFamily + CausalRoleStateCategory | CausalRoleStateCategory; family **not attributable** | C1: motivational-role description does not identify desire with disposition-to-act. |
 | UFO-C Desire | StateOfAffairsContent + MentalMomentCategory (minted `w3id.org/ufo-c/Desire`) | unchanged coding; subject moved to `odsr:proxy-UFOC-Desire` | Provenance convention: no IRIs minted in namespaces we do not control. |
+
+## v0.3.0 → v0.4.0 recoding log
+
+| Term | v0.3.0 coding | v0.4.0 coding | Reason |
+|---|---|---|---|
+| bdi:Desire, category | CausalRoleStateCategory | StateNotProcessCategory | C3: two axioms separate states from processes. The causal role came from a description of what desires do, which does not say that this is what makes a state a desire. |
+| bdi:Desire, content | nothing recorded | StateOfAffairsContent | C2: every mental entity refers to a world state, by an axiom on `MentalEntity` and the range of `refersTo`. |
+| bdi:Desire, exclusions | nothing recorded | rules out MentalProcessCategory and DoxasticStateCategory | Derived by a reasoner from two disjointness axioms. |
+| sumo:desires, category | nothing recorded | **not attributable** | C3: the term is a relation, and nothing says what kind of thing the desire is. |
+| Toyoshima et al. (2020), dispositional and occurrent desire | no entry | DispositionCategory and MentalProcessCategory, both declared by the source; content **left open on purpose**; theory **not attributable** | New, paper-based. |
+| MFOEM:000220, MF:0000045, UFO-C Desire | | unchanged | The evidence for MFOEM:000220 now gives its superclasses up to *process*. |
