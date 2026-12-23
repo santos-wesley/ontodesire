@@ -35,6 +35,8 @@ model was changed. The reasons for each change are in
 - `tests/run_requirements.py`, with one test for each requirement. In
   `tests/run_tests.py`, a test of what each declared position excludes, tests of the
   query that compares two terms, and checks of the vocabulary.
+- `benchmark/`: the protocol and the program of a test of which theories the axioms of
+  published ontologies rule out. It has not been run yet.
 - Header metadata: creator, preferred prefix and namespace, prior version, and
   a version IRI for the audit file.
 

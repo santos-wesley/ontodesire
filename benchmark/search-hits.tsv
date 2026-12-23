@@ -1,0 +1,68 @@
+where	ontology	term	label	decision	reason
+LOV	sio	SIO_000825	desire	in	
+LOV	SIOC Types	types#WishList	Wish List	out	a list
+LOV	Music Ontology	want_item	want_item	out	an item that someone wants
+LOV	Muninn	appearances	Sex, Genders, Preferences and Desires Ontology	out	the name of an ontology, and not a term
+OLS4	sio	SIO_000825	desire	in	
+OLS4	addicto, bcio	ADDICTO_0001127	desire	in	for AddictO, which defines it. BCIO reuses it
+OLS4	mfoem	MFOEM_000220	feeling of desire	in	for MFOEM. feeling of want is under it
+OLS4	addicto, bcio	BCIO_050317	subjective want	in	for BCIO, which defines it. AddictO reuses it
+OLS4	bcio, mf, mfoem, mfomd	MF_0000045	wanting	in	for MF, which defines it. MFOEM, MFOMD and BCIO reuse it, and MFOMD has no such class of its own
+OLS4	mfoem	MFOEM_000086	appraisal as desirable consequences	out	a judgement, a standard or a trait, and not a desire
+OLS4	bcio, mfoem	MFOEM_000226	appraisal of desirability	out	a judgement, a standard or a trait, and not a desire
+OLS4	bcio, mfoem	MFOEM_000085	appraisal of desirability of consequences	out	a judgement, a standard or a trait, and not a desire
+OLS4	bcio	BCIO_006149	belief about the personal desirability of consequences of a behaviour	out	a judgement, a standard or a trait, and not a desire
+OLS4	bcio	BCIO_050617	comparative desirability appraisal	out	a judgement, a standard or a trait, and not a desire
+OLS4	bcio	BCIO_050859	desired self-regulatory standard	out	a judgement, a standard or a trait, and not a desire
+OLS4	bcio	BCIO_006079	desired standard	out	a judgement, a standard or a trait, and not a desire
+OLS4	bcio	BCIO_050860	desired standard for self-identity	out	a judgement, a standard or a trait, and not a desire
+OLS4	pride	EFO_0004366	social desirability	out	a judgement, a standard or a trait, and not a desire
+OLS4	addicto	ADDICTO_0001219	background subjective craving	out	a kind of the term taken, or close to it, in an ontology that is represented
+OLS4	bcio	BCIO_006109	feeling an urge	out	a kind of the term taken, or close to it, in an ontology that is represented
+OLS4	mfoem	MFOEM_000223	feeling of urge	out	a kind of the term taken, or close to it, in an ontology that is represented
+OLS4	mfoem	MFOEM_000221	feeling of want	out	a kind of the term taken, or close to it, in an ontology that is represented
+OLS4	addicto	ADDICTO_0001217	situational subjective craving	out	a kind of the term taken, or close to it, in an ontology that is represented
+OLS4	addicto, bcio	ADDICTO_0000511	subjective craving	out	a kind of the term taken, or close to it, in an ontology that is represented
+OLS4	addicto	ADDICTO_0000407	urge	out	a kind of the term taken, or close to it, in an ontology that is represented
+OLS4	bcio	BCIO_050953	desire for continued life	out	about one object of desire
+OLS4	addicto	ADDICTO_0001328	disposition to want to stop cigarette smoking	out	about one object of desire
+OLS4	addicto	ADDICTO_0001415	disposition to want to stop cigarette smoking to some degree	out	about one object of desire
+OLS4	addicto	ADDICTO_0001220	subjective alcohol craving	out	about one object of desire
+OLS4	addicto	ADDICTO_0000364	subjective cigarette craving	out	about one object of desire
+OLS4	addicto	ADDICTO_0001216	subjective opioid craving	out	about one object of desire
+OLS4	addicto	ADDICTO_0000408	urge to smoke	out	about one object of desire
+OLS4	addicto	ADDICTO_0001088	urge to vape	out	about one object of desire
+OLS4	addicto	ADDICTO_0000378	wanting to stop cigarette smoking	out	about one object of desire
+OLS4	mfomd	MFOMD_0000202	craving (withdrawal)	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	foodon	FOODON_00004866	Desirable pecan	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	foodon	FOODON_00004867	Desirable pecan (shell off, raw)	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	foodon	FOODON_00004865	Desirable pecan cultivar	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	psdo	PSDO_0000042	desired decrease	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	psdo	PSDO_0000038	desired direction	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	psdo	PSDO_0000039	desired increase	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	obib	OBIB_0000443	desired plasma and serum aliquots were obtained	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	slm	CHEBI_140427	desirudin	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	hp, upheno	HP_0032765	Focal autonomic seizure with urge to urinate/defecate	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	epio	defecate	focal autonomic seizure with urge to urinate/defecate	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	hp, upheno	HP_0032781	Focal aware autonomic seizure with urge to urinate/defecate	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	hp, upheno	HP_0032774	Focal impaired awareness autonomic seizure with urge to urinate/defecate	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	enm, oae	OAE_0006317	food craving AE	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	ror	04w3cpz93	Grant A Wish	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	psdo	PSDO_0000034	has desired direction	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	bao, doid, mfomd	DOID_13868	hypoactive sexual desire disorder	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	enm, oae	OAE_0001899	hypoactive sexual desire disorder AE	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	ror	02yaqge44	I Wish	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	ror	012yz6164	Make-A-Wish Foundation	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	hp, upheno	HP_6000785	Protein craving	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	hp, upheno	HP_0030083	Salt craving	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	enm, oae	OAE_0007633	salt craving AE	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	mfomd	MFOMD_0000081	sexual desire disorder	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	hp, upheno	HP_0030221	Sweet craving	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	doid, symp	SYMP_0000532	urge incontinence	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	enm, oae	OAE_0001488	urge incontinence AE	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+OLS4	cco, gexo, go, reto, rexo	GO_0005117	wishful thinking binding	out	not a mental state of desiring (a disease, a symptom, a measure, a food, an organization and the like)
+audit of release 0.3.0	BDI Ontology (FOSSR) 0.5	Desire	Desire	in	not found by the searches
+files of upper ontologies	COSMO 0.90-1751	Desire	Desire	in	
+files of upper ontologies	Extended DnS 397	desire	desire	out	a description that depends on a mental state, and not the state. Its authors say that they do not describe the state
+files of upper ontologies	ModalDescriptions	desire-towards	desire-towards	out	a relation
+files of upper ontologies	SUMO, Merge.kif	desires	desires	out	a relation, and not published in OWL

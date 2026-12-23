@@ -36,6 +36,7 @@ ontologies resolve through w3id.org to the
 | `ontodesire-theories.ttl` | The classes for each theory, `https://w3id.org/ontodesire/theories`. Imports the core, which does not import it |
 | `commitments-audit.ttl` | The audit, `https://w3id.org/ontodesire/audit` |
 | `audit/` | The criteria of the audit (`CRITERIA.md`), what the axioms of the core assume, one by one (`core-axioms.tsv`), the bridges used to find what an ontology excludes, the texts of the issues sent to the audited projects, and a script that retrieves the sources |
+| `benchmark/` | A test of which theories of desire the axioms of seven published ontologies rule out: the protocol, the search for the ontologies, the mappings and the program. It has not been run yet |
 | `shapes/` | SHACL shapes for declarations, theories and data about desires |
 | `queries/` | One SPARQL query for each competency question, and the results |
 | `requirements/` | The requirements (`ORSD.md`), the literature review behind the questions, and the design decisions (`decisions.md`), which also say where each requirement is met |

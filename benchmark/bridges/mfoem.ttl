@@ -1,0 +1,10 @@
+@prefix odsr: <https://w3id.org/ontodesire#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+
+# Mapping between the Emotion Ontology and the notions of OntoDesire that the test needs.
+# The rules and the reason for each line are in ../PROTOCOL.md.
+odsr:Occurrence owl:equivalentClass obo:BFO_0000015 .    # process
+odsr:Disposition owl:equivalentClass obo:BFO_0000016 .   # disposition
+odsr:Belief owl:equivalentClass obo:MF_0000041 .         # belief

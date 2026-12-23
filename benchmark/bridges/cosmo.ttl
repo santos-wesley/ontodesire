@@ -1,0 +1,10 @@
+@prefix odsr: <https://w3id.org/ontodesire#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix cosmo: <http://micra.com/COSMO/COSMO.owl#> .
+
+# Mapping between COSMO and the notions of OntoDesire that the test needs.
+# The rules and the reason for each line are in ../PROTOCOL.md.
+odsr:Occurrence rdfs:subClassOf cosmo:Event .            # which includes states
+odsr:Disposition owl:equivalentClass cosmo:Tendency .
+odsr:Belief owl:equivalentClass cosmo:Believing .
