@@ -7,7 +7,7 @@ cases below and were tested against published work in
 
 | | |
 |---|---|
-| Status | **Draft. Not yet validated by the author.** |
+| Status | Accepted by the author on 2026-12-23 |
 | Author | Wesley da Silva Santos |
 | Created | 2026-12-23 |
 | Applies to | OntoDesire 0.4.0 |
@@ -134,10 +134,15 @@ second), whether it is innate or conscious, how desires originate, and neural
 realizers. They stay until each is given a requirement, moved to a separate
 module or deprecated.
 
-## 9. Decisions still open
+## 9. Decisions taken with the requirements
 
-- **CQ1** needs a position for "mental state", or a rule for what a term under
-  such a class commits to. The same rule then applies to OntoDesire, whose own
-  `Desire` is under `MentalState`.
-- **CQ6** needs a way to record that an ontology rules a theory out. The audit
-  can only record positions that a term takes or leaves open.
+- **For CQ1, a position is added: desire as a state, as opposed to a process.**
+  Working rule: a term takes it when its source separates the two, by an axiom
+  or a definition. A superclass that is merely called "mental state" is not
+  enough, because the name is also used as an umbrella for everything mental. In
+  COSMO, for instance, `MentalState` is a kind of event. The rule applies to
+  OntoDesire too, whose own class `MentalState` is such an umbrella and has to
+  say so.
+- **For CQ6, the vocabulary gains a way to record that an ontology rules a
+  position out.** Each record names an axiom, and a test derives the exclusion
+  again with a reasoner.
