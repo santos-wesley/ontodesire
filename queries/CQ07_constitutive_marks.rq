@@ -1,13 +1,17 @@
 # CQ7: Which aspects of desire does each theory treat as constitutive, and which
 # theories share an aspect? A condition is something that the aspect depends on
 # without being constitutive itself.
+# (COALESCE: rdflib 7.6.0 stops with an error when GROUP_CONCAT(DISTINCT ...) meets
+# a variable without a value, as for an aspect that no other theory shares.)
 PREFIX odsr: <https://w3id.org/ontodesire#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?theory ?mark ?condition (GROUP_CONCAT(DISTINCT ?other; separator="; ") AS ?sharedWith)
 WHERE {
   ?t odsr:treatsAsConstitutive ?m ; rdfs:label ?theory . ?m rdfs:label ?mark .
-  OPTIONAL { ?t odsr:conditionalOn ?c . ?c rdfs:label ?condition }
-  OPTIONAL { ?o odsr:treatsAsConstitutive ?m ; rdfs:label ?other . FILTER(?o != ?t) }
+  OPTIONAL { ?t odsr:conditionalOn ?c . ?c rdfs:label ?conditionLabel }
+  OPTIONAL { ?o odsr:treatsAsConstitutive ?m ; rdfs:label ?otherLabel . FILTER(?o != ?t) }
+  BIND(COALESCE(STR(?conditionLabel), "") AS ?condition)
+  BIND(COALESCE(STR(?otherLabel), "") AS ?other)
 }
 GROUP BY ?theory ?mark ?condition
 ORDER BY ?theory ?mark

@@ -49,6 +49,7 @@
 
 dct:creator a owl:AnnotationProperty .
 dct:description a owl:AnnotationProperty .
+dct:isReplacedBy a owl:AnnotationProperty .
 dct:license a owl:AnnotationProperty .
 dct:source a owl:AnnotationProperty .
 dct:title a owl:AnnotationProperty .
@@ -61,11 +62,11 @@ vann:preferredNamespaceUri a owl:AnnotationProperty .
 
 odsr:TheoryOfDesire a owl:Class ;
     rdfs:label "theory of desire"@en ;
-    skos:definition "A theory that states what it is, essentially, for an organism to desire something."@en .
+    skos:definition "A theory that says what it is to desire something."@en .
 
 odsr:TheoryFamily a owl:Class ;
     rdfs:label "theory family"@en ;
-    skos:definition "A family of theories of desire grouped by the characteristic mark they privilege as essential."@en .
+    skos:definition "A group of theories that treat the same mark as constitutive of desire or, in the case of the holistic family, several marks."@en .
 
 odsr:ContentStance a owl:Class ;
     rdfs:label "content stance"@en ;
@@ -73,21 +74,21 @@ odsr:ContentStance a owl:Class ;
 
 odsr:CategorialStance a owl:Class ;
     rdfs:label "categorial stance"@en ;
-    skos:definition "A position on which ontological category desire falls under (disposition, process, function, etc.)."@en .
+    skos:definition "A position on what kind of thing a desire is: a disposition, an episode, a belief and so on. It does not say what the desire is about, nor which aspect of mental life it involves."@en .
 
 odsr:StructuralStance a owl:Class ;
     rdfs:label "structural stance"@en ;
-    skos:definition "A position on a structural feature of desire (e.g. direction of fit, content subsumption) that is widely but not universally accepted. Introduced in v0.3.0 so that OntoDesire can declare, with its own vocabulary, the residual commitments its core module knowingly retains."@en .
+    skos:definition "A position that an ontology takes through the axioms about desire, other than on its content, its category or the theory that is true of it: for example, that a desire has exactly one bearer. OntoDesire uses these positions to declare what its own axioms assume (audit criterion C4)."@en .
 
 #################### Theory families ####################
 
 odsr:ActionBasedFamily a odsr:TheoryFamily , owl:NamedIndividual ;
     rdfs:label "action-based theories"@en ;
-    skos:definition "To desire p is to be disposed to act (or for one's states to have the function of producing action) so as to bring about p."@en .
+    skos:definition "To desire p is to be ready to act in ways that would make p the case, or to be in a state whose function is to produce such actions."@en .
 
 odsr:PleasureBasedFamily a odsr:TheoryFamily , owl:NamedIndividual ;
     rdfs:label "pleasure-based theories"@en ;
-    skos:definition "To desire p is to be disposed to take pleasure in its seeming that p and displeasure in its seeming that not-p."@en .
+    skos:definition "To desire p is to be ready to be pleased when p seems to be the case and displeased when it does not, or to undergo an episode of such pleasure."@en .
 
 odsr:GoodBasedFamily a odsr:TheoryFamily , owl:NamedIndividual ;
     rdfs:label "good-based theories"@en ;
@@ -95,59 +96,86 @@ odsr:GoodBasedFamily a odsr:TheoryFamily , owl:NamedIndividual ;
 
 odsr:AttentionBasedFamily a odsr:TheoryFamily , owl:NamedIndividual ;
     rdfs:label "attention-based theories"@en ;
-    skos:definition "To desire p is for one's attention to be insistently directed toward considerations that present themselves as counting in favour of p."@en .
+    skos:definition "To desire p is for one's attention to keep returning to what speaks for p."@en .
 
 odsr:LearningBasedFamily a odsr:TheoryFamily , owl:NamedIndividual ;
     rdfs:label "learning-based theories"@en ;
-    skos:definition "To desire p is to use representations of p to drive reward-based learning."@en .
+    skos:definition "To desire p is for representations of p to act as rewards in learning."@en .
 
 odsr:HolisticFamily a odsr:TheoryFamily , owl:NamedIndividual ;
     rdfs:label "holistic theories"@en ;
-    skos:definition "To desire p is to exhibit enough of the whole package of desire-like features; no single feature is privileged."@en .
+    skos:definition "To desire p is to show enough of the features associated with desire. None of them is singled out."@en .
 
 #################### Content stances ####################
 
 odsr:StateOfAffairsContent a odsr:ContentStance , owl:NamedIndividual ;
     rdfs:label "desires are for states of affairs"@en ;
-    skos:definition "All desires have propositional content; a desire for tea is a desire for a state of affairs involving tea."@en .
+    skos:definition "Every desire is for something to be the case. To want tea is, for example, to want to drink some."@en .
 
 odsr:ObjectContent a odsr:ContentStance , owl:NamedIndividual ;
     rdfs:label "desires are for objects"@en ;
-    skos:definition "Some or all desires take objects, not states of affairs, as their content."@en .
+    skos:definition "At least some desires are for a thing, and not for something to be the case. To want tea is to want tea."@en .
 
 #################### Categorial stances ####################
+# A category is the way in which desire is related to an aspect of mental life
+# (being disposed to it, being an episode of it, believing or perceiving it). The
+# aspect itself is a characteristic mark, in the core module.
 
 odsr:DispositionCategory a odsr:CategorialStance , owl:NamedIndividual ;
-    rdfs:label "desire as disposition"@en .
+    rdfs:label "desire as disposition"@en ;
+    skos:definition "A desire is a disposition: something that can exist without being exercised."@en .
 
 odsr:BiologicalFunctionCategory a odsr:CategorialStance , owl:NamedIndividual ;
-    rdfs:label "desire as state with a biological function"@en .
-
-odsr:OccurrentFeelingCategory a odsr:CategorialStance , owl:NamedIndividual ;
-    rdfs:label "desire as disposition to occurrent affective states"@en .
+    rdfs:label "desire as state with a biological function"@en ;
+    skos:definition "A desire is a state that has a biological function, and having it is what makes the state a desire."@en .
 
 odsr:PerceptualStateCategory a odsr:CategorialStance , owl:NamedIndividual ;
-    rdfs:label "desire as high-level perceptual state"@en .
+    rdfs:label "desire as high-level perceptual state"@en ;
+    skos:definition "A desire is a perceptual state, of the complex kind in which something is seen to look a certain way. It is not a judgement."@en .
 
 odsr:LearningMechanismCategory a odsr:CategorialStance , owl:NamedIndividual ;
-    rdfs:label "desire as reward-learning mechanism"@en .
+    rdfs:label "desire as reward-learning mechanism"@en ;
+    skos:definition "A desire is a mechanism of learning."@en .
 
 odsr:CausalRoleStateCategory a odsr:CategorialStance , owl:NamedIndividual ;
-    rdfs:label "desire as state type occupying a causal role"@en .
+    rdfs:label "desire as state type occupying a causal role"@en ;
+    skos:definition "A desire is an inner state of a type that is defined by its typical causes and effects."@en .
+
+odsr:OrganismStateCategory a odsr:CategorialStance , owl:NamedIndividual ;
+    rdfs:label "desire as state of the whole organism"@en ;
+    skos:definition "A desire is a state of the organism as a whole, which the organism is in because its behaviour is rightly interpreted that way. It is not an inner state with a place among causes and effects."@en ;
+    skos:scopeNote "For interpretationism. Added in v0.4.0; up to v0.3.0 this was wrongly put together with the causal-role category, which interpretationism denies."@en .
 
 odsr:MentalMomentCategory a odsr:CategorialStance , owl:NamedIndividual ;
-    rdfs:label "desire as mental moment (trope) inhering in an agent"@en .
+    rdfs:label "desire as mental moment (trope) inhering in an agent"@en ;
+    skos:definition "A desire is a moment, or trope: a particular aspect of an agent that depends on that agent for its existence."@en .
+
+odsr:StateNotProcessCategory a odsr:CategorialStance , owl:NamedIndividual ;
+    rdfs:label "desire as a state, as opposed to a process"@en ;
+    skos:definition "A desire is a state and not a process, where its source tells the two apart."@en ;
+    skos:scopeNote "What the difference consists in, the source has to say. The position does not say it. Working rule: a term takes this position when its source separates states from processes or events, by an axiom or a definition. A superclass that is merely called \"mental state\" is not enough, because the name is also used for everything mental, and in some ontologies for a kind of event. Added in v0.4.0."@en .
 
 odsr:MentalProcessCategory a odsr:CategorialStance , owl:NamedIndividual ;
-    rdfs:label "desire as mental process"@en .
+    rdfs:label "desire as mental process"@en ;
+    skos:definition "A desire is a mental process: it unfolds in time."@en .
 
 odsr:OccurrentAffectiveEpisodeCategory a odsr:CategorialStance , owl:NamedIndividual ;
     rdfs:label "desire as occurrent affective episode"@en ;
-    skos:scopeNote "For identity theories on which desires ARE occurrent (e.g. neural/affective) episodes, as opposed to dispositions to such episodes (OccurrentFeelingCategory). Added in v0.3.0. In audit use, the attribution is referent-scoped: it codes the category the source fixes for the audited term's referent (see commitsToCategorialStance)."@en .
+    skos:definition "A desire is an episode of feeling."@en ;
+    odsr:isCaseOf odsr:MentalProcessCategory ;
+    skos:scopeNote "For theories on which desires are such episodes, and not dispositions to have them. In the audit the attribution is about what the term refers to (see commitsToCategorialStance)."@en .
 
 odsr:DoxasticStateCategory a odsr:CategorialStance , owl:NamedIndividual ;
     rdfs:label "desire as doxastic state (a kind of belief)"@en ;
-    skos:scopeNote "For desire-as-belief theories: if desiring p is believing p good (or believing one has reason to bring p about), desire falls under whatever category belief falls under. Added in v0.3.0; in v0.2.0 this was conflated with the causal-role category."@en .
+    skos:definition "A desire is a belief of some kind, and falls under whatever category beliefs fall under."@en .
+
+# Deprecated in v0.4.0. It put together a category (disposition) and an aspect
+# (pleasure). The theory that used it now implies DispositionCategory, and its mark
+# is PleasureMark.
+odsr:OccurrentFeelingCategory a owl:NamedIndividual ;
+    rdfs:label "desire as disposition to occurrent affective states (deprecated)"@en ;
+    owl:deprecated true ;
+    dct:isReplacedBy odsr:DispositionCategory .
 
 #################### Structural stances ####################
 
@@ -171,6 +199,57 @@ odsr:StandingDesiresGenuine a odsr:StructuralStance , owl:NamedIndividual ;
     rdfs:label "standing desires are genuine desires, and every desire is occurrent or standing"@en ;
     skos:definition "The manifestation partition is covering: desires divide exhaustively into occurrent and standing, and standing desires are desires proper rather than mere dispositions to generate occurrent ones — the latter reading is denied by some dispositionalists."@en .
 
+# Added in v0.4.0: positions that the axioms of the core already took and that it
+# did not declare, and one that the theories module takes.
+
+odsr:DesireAsProAttitude a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "every desire is a pro attitude, and so a mental state"@en ;
+    skos:definition "Desires belong with wishes, preferences and the like, among mental states. Whoever holds that to desire is only to behave in certain ways denies it."@en .
+
+odsr:DesireContentBearerDistinct a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "a desire, its content and its bearer are three things"@en ;
+    skos:definition "Nothing is both a mental state and a content, or both one of these and a bearer."@en .
+
+odsr:SomeContent a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "every desire has some content"@en ;
+    skos:definition "There is no desire that is not a desire for anything. Objectless longing, if it is a desire, is a counterexample."@en .
+
+odsr:AtMostOneStrength a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "a desire has at most one strength"@en ;
+    skos:definition "Excludes strengths that vary with the context or with the options at hand. It does not require that a desire has a strength."@en .
+
+odsr:StrengthIsMeasurable a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "the strength of a desire can be given as a number"@en ;
+    skos:definition "Those who take comparisons between desires as basic, and numbers as derived from them at best, deny it."@en .
+
+odsr:StrengthIsTransitive a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "being stronger than is transitive"@en ;
+    skos:definition "If one desire is stronger than a second one, and the second than a third, then the first is stronger than the third. In a cycle of comparisons, each desire would come out stronger than itself."@en .
+
+odsr:MeansServeDesires a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "what is wanted as a means serves another desire"@en ;
+    skos:definition "What makes a desire instrumental is that it serves another desire, and not an end that nobody desires."@en .
+
+odsr:MeansAreTransitive a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "a means to a means is a means"@en ;
+    skos:definition "If one desire is a means to a second and the second to a third, the first is a means to the third."@en .
+
+odsr:NotAboutItself a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "no desire is about itself"@en ;
+    skos:definition "Excludes desires whose object is that very desire."@en .
+
+odsr:BeliefMindToWorldFit a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "every belief has mind-to-world direction of fit"@en ;
+    skos:definition "A belief is satisfied when it conforms to the world. The position does not say that this is the only direction of fit that a belief has."@en .
+
+odsr:ArtificialBearers a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "an artificial system can have desires"@en ;
+    skos:definition "The one who has a desire may be an organism or an artificial system. Whoever holds that only organisms have desires denies it."@en .
+
+odsr:DispositionsAreNotOccurrences a odsr:StructuralStance , owl:NamedIndividual ;
+    rdfs:label "a disposition is not something that happens"@en ;
+    skos:definition "No disposition is an episode, an event or a process. Used by the theories module, whose results on which theories can be true together depend on it."@en .
+
 # NOTE (v0.3.0): the owl:AllDifferent axioms over families and stances live in
 # the CORE module, not here. This module stays free of axioms that could
 # interact with a host's assertions: importing it adds no logical axioms over
@@ -184,23 +263,33 @@ odsr:StandingDesiresGenuine a odsr:StructuralStance , owl:NamedIndividual ;
 
 odsr:CommitmentAxis a owl:Class ;
     rdfs:label "commitment axis"@en ;
-    skos:definition "One of the independent axes on which a term can commit: theory family, content stance, categorial stance, structural stance."@en .
+    skos:definition "One of the questions on which a term can take a position: which theory of desire is true, what desires are about, what kind of thing they are, and what else the axioms assume. Positions are recorded separately on each, although a position on one can limit those on another."@en .
 
 odsr:FamilyAxis a odsr:CommitmentAxis , owl:NamedIndividual ;
-    rdfs:label "theory-family (essence-level) axis"@en .
+    rdfs:label "theory-family (essence-level) axis"@en ;
+    skos:definition "Which family of theories is right about what a desire is."@en .
 odsr:ContentStanceAxis a odsr:CommitmentAxis , owl:NamedIndividual ;
-    rdfs:label "content-stance axis"@en .
+    rdfs:label "content-stance axis"@en ;
+    skos:definition "What desires are about: only things being the case, or objects too."@en .
 odsr:CategorialStanceAxis a odsr:CommitmentAxis , owl:NamedIndividual ;
-    rdfs:label "categorial-stance axis"@en .
+    rdfs:label "categorial-stance axis"@en ;
+    skos:definition "What kind of thing a desire is: a disposition, an episode, a state and so on."@en .
 odsr:StructuralStanceAxis a odsr:CommitmentAxis , owl:NamedIndividual ;
-    rdfs:label "structural-stance axis"@en .
+    rdfs:label "structural-stance axis"@en ;
+    skos:definition "What else the axioms assume about desires."@en .
 
 #################### Annotation properties ####################
 
 odsr:commitsTo a owl:AnnotationProperty ;
     rdfs:label "commits to"@en ;
     skos:definition "Relates a term of any ontology (typically a class or predicate intended to represent desire or a cognate conative state) to the theory family, content stance, or categorial stance that its definition or axiomatization presupposes."@en ;
+    skos:scopeNote "The subject is the term, and not the desires to which it applies: the position is taken by the way in which an ontology defines and axiomatizes the term."@en ;
     rdfs:comment "Being an annotation property, assertions of commitsTo never alter the logical entailments of the host ontology."@en .
+
+odsr:isCaseOf a owl:AnnotationProperty ;
+    rdfs:label "is a case of"@en ;
+    skos:definition "Links a position to a wider one. Whoever takes the first also takes the second, and whoever rules out the second also rules out the first."@en ;
+    rdfs:comment "Added in v0.4.0, for comparisons. That desires are episodes of feeling is a case of their being mental processes, so two terms that take these positions do not disagree."@en .
 
 odsr:commitmentEvidence a owl:AnnotationProperty ;
     rdfs:label "commitment evidence"@en ;
@@ -246,6 +335,12 @@ odsr:noAttributableCommitmentOn a owl:AnnotationProperty ;
 odsr:deliberatelyUncommittedOn a owl:AnnotationProperty ;
     rdfs:label "deliberately uncommitted on axis"@en ;
     skos:definition "Source self-declaration: the ontology takes no position on the given CommitmentAxis by design. This is the one-triple way for a maintainer to declare neutrality — OntoDesire's own Desire class uses it for the essence-level axis."@en .
+
+odsr:rulesOut a owl:AnnotationProperty ;
+    rdfs:label "rules out"@en ;
+    skos:definition "Relates a term to a position (a content stance, a categorial stance or a theory family) that the axioms of its source exclude for it. Use it only with an axiom as evidence, never for what a text merely suggests."@en ;
+    skos:scopeNote "Holds for the position as the terms of the source itself express it. An ontology whose axioms separate desires from its class of mental processes rules out that a desire is one of those processes. Whether it conflicts with another ontology, in which desires are mental processes, depends on whether the two mean the same by the word."@en ;
+    rdfs:comment "Added in v0.4.0. An ontology can leave open which theory of desire is true and still exclude one: if it declares beliefs and desires disjoint, no desire can be a belief."@en .
 
 odsr:declaredBySourceOn a owl:AnnotationProperty ;
     rdfs:label "commitment declared by the source on axis"@en ;

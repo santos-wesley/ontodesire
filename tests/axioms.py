@@ -41,6 +41,33 @@ def name(g, x):
     return str(x)
 
 
+def axioms(g, only=None):
+    """The class and property axioms of a graph, as text. With a set of classes, only
+    the axioms that mention one of them, or a property that has one of them in its
+    domain or range."""
+    found = set()
+    classes = only if only is not None else {c for c in g.subjects(RDF.type, OWL.Class) if isinstance(c, rdflib.URIRef)}
+    for c in classes:
+        for p in (RDFS.subClassOf, OWL.equivalentClass, OWL.disjointWith):
+            for o in g.objects(c, p):
+                found.add(f"{name(g, c)} {name(g, p)} {name(g, o)}")
+    for b in g.subjects(RDF.type, OWL.AllDisjointClasses):
+        members = list(Collection(g, g.value(b, OWL.members)))
+        if classes & set(members):
+            found.add("disjoint(" + ", ".join(sorted(name(g, m) for m in members)) + ")")
+    for t in (OWL.ObjectProperty, OWL.DatatypeProperty):
+        for p in g.subjects(RDF.type, t):
+            ends = {RDFS.domain: g.value(p, RDFS.domain), RDFS.range: g.value(p, RDFS.range)}
+            if only is None or only & set(ends.values()):
+                for q, v in ends.items():
+                    if v is not None:
+                        found.add(f"{name(g, p)} {name(g, q)} {name(g, v)}")
+                for k in g.objects(p, RDF.type):
+                    if k != t:
+                        found.add(f"{name(g, p)} rdf:type {name(g, k)}")
+    return found
+
+
 def desire_axioms(root):
     g = rdflib.Graph()
     for f in ("ontodesire-core.ttl", "ontodesire-commitments.ttl"):
@@ -54,26 +81,8 @@ def desire_axioms(root):
                 stack.append(s)
     below = [s for s in g.transitive_subjects(RDFS.subClassOf, desire) if s != desire]
     related = {desire, *above, *below}
-    found = set()
-    for c in related | {ODSR.Belief, ODSR.Besire}:
-        for p in (RDFS.subClassOf, OWL.equivalentClass, OWL.disjointWith):
-            for o in g.objects(c, p):
-                found.add(f"{name(g, c)} {name(g, p)} {name(g, o)}")
-    for b in g.subjects(RDF.type, OWL.AllDisjointClasses):
-        members = list(Collection(g, g.value(b, OWL.members)))
-        if related & set(members):
-            found.add("disjoint(" + ", ".join(sorted(name(g, m) for m in members)) + ")")
-    for t in (OWL.ObjectProperty, OWL.DatatypeProperty):
-        for p in g.subjects(RDF.type, t):
-            ends = {RDFS.domain: g.value(p, RDFS.domain), RDFS.range: g.value(p, RDFS.range)}
-            if related & set(ends.values()):
-                for q, v in ends.items():
-                    if v is not None:
-                        found.add(f"{name(g, p)} {name(g, q)} {name(g, v)}")
-                for k in g.objects(p, RDF.type):
-                    if k != t:
-                        found.add(f"{name(g, p)} rdf:type {name(g, k)}")
-    return found
+    return axioms(g, related) | {a for a in axioms(g, {ODSR.Belief, ODSR.Besire})
+                                 if a.startswith(("Belief ", "Besire "))}
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
-"""Small helpers around HermiT (through Owlready2). Nothing is read from the
-network: the imports are merged from local files and then removed."""
+"""Small helpers around HermiT, which comes with Owlready2. Nothing is read from
+the network: the imports are merged from local files and then removed."""
 import os
+import subprocess
 import tempfile
 
 import owlready2
@@ -8,6 +9,7 @@ import rdflib
 from rdflib import BNode, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import OWL, RDF, RDFS
+from owlready2 import reasoning as owlready2_reasoning
 
 PROBE = "https://example.org/probe#"
 
@@ -61,6 +63,22 @@ def classify(g):
         return unsat, {c.iri: {a.iri for a in c.ancestors() if hasattr(a, "iri")} for c in world.classes()}
 
 
-def unsatisfiable(g):
-    r = classify(g)
-    return None if r is None else {u[len(PROBE):] if u.startswith(PROBE) else u for u in r[0]}
+def unsatisfiable(g, timeout=None):
+    """Unsatisfiable classes, probes by their key and others by their IRI, or None if
+    the ontology is inconsistent. Takes a graph, or its text in N-Triples. Calls HermiT
+    directly, which takes about a second."""
+    with tempfile.TemporaryDirectory() as td:
+        path = os.path.join(td, "merged.nt")
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(g if isinstance(g, str) else g.serialize(format="nt"))
+        # The two options make many short runs at a time much faster.
+        run = subprocess.run([owlready2.JAVA_EXE, "-Xmx1000M", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1",
+                              "-cp", owlready2_reasoning._HERMIT_CLASSPATH,
+                              "org.semanticweb.HermiT.cli.CommandLine", "-U", "file:///" + path.replace(os.sep, "/")],
+                             capture_output=True, text=True, encoding="utf-8", timeout=timeout)
+    if "InconsistentOntologyException" in run.stderr:
+        return None
+    if run.returncode or "equivalent to" not in run.stdout:
+        raise RuntimeError("HermiT: " + (run.stderr or run.stdout)[:2000])
+    found = {line.strip().strip("<>") for line in run.stdout.splitlines()[1:]} - {"owl:Nothing", str(OWL.Nothing)}
+    return {u[len(PROBE):] if u.startswith(PROBE) else u for u in found}

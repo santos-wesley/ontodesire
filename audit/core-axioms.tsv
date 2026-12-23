@@ -1,0 +1,81 @@
+# What the axioms on desire assume (criterion C4 of audit/CRITERIA.md).
+#
+# One row for each axiom of the core that mentions Desire, one of its superclasses
+# or subclasses, or a property that has one of them in its domain or range, plus
+# the axioms on belief and besire. tests/axioms.py makes the list, and
+# tests/run_requirements.py (CQ3) checks that nothing is missing here.
+#
+# status
+#   declared       excludes a position that someone holds, or a plausible way of
+#                  modelling. The position column names the declaration.
+#   common ground  says something about desires that nobody denies in the survey
+#                  on which the ontology is based (Schroeder 2015).
+#   definition     says what a class or a property of this ontology is used for,
+#                  and excludes nothing about desires.
+#
+# The status is a judgement of the author. No second person has checked it.
+#
+# Two more positions are declared for axioms that the criterion does not reach,
+# because they are about the content and the strength of a desire and not about the
+# desire: PropositionsAsStatesOfAffairs and StrengthIsMeasurable.
+axiom	status	position	reason
+Belief rdfs:subClassOf [hasDirectionOfFit owl:hasValue MindToWorld]	declared	BeliefMindToWorldFit	Bears on desire through the theory on which desires are beliefs
+Desire owl:equivalentClass owl:unionOf(OccurrentDesire, StandingDesire)	declared	StandingDesiresGenuine	Denied by those for whom only occurrent desires are desires (Schroeder 2015, section 2.4)
+disjoint(OccurrentDesire, StandingDesire)	declared	StandingDesiresGenuine	A desire is at work at a given moment or is not
+Desire rdfs:subClassOf ProAttitude	declared	DesireAsProAttitude	Denied by behaviourists, for whom to desire is only to behave in certain ways
+ProAttitude rdfs:subClassOf MentalState	declared	DesireAsProAttitude	As above. MentalState is an umbrella and says nothing about the category
+Desire rdfs:subClassOf [hasBearer owl:cardinality 1]	declared	SingleBearer	Denied by those who accept one desire shared by several subjects
+Desire rdfs:subClassOf [hasContent owl:minCardinality 1]	declared	SomeContent	Denied by those who accept longing without an object as a desire
+Desire rdfs:subClassOf [hasDirectionOfFit owl:hasValue WorldToMind]	declared	UniversalWorldToMindFit	Contested in the debate on desire as belief
+Desire rdfs:subClassOf [hasStrength owl:maxCardinality 1]	declared	AtMostOneStrength	Denied by those for whom strength depends on the options at hand
+InstrumentalDesire rdfs:subClassOf [isMeansTo owl:someValuesFrom Desire]	declared	MeansServeDesires	Denied by those for whom a means serves an end, desired or not
+isMeansTo rdfs:range Desire	declared	MeansServeDesires	As above
+isMeansTo rdf:type owl:TransitiveProperty	declared	MeansAreTransitive	Not granted in every case by those for whom the agent has to have made the connection
+strongerThan rdf:type owl:TransitiveProperty	declared	StrengthIsTransitive	Would be false if there are cyclic strengths of desire
+hasObjectAttitude rdf:type owl:IrreflexiveProperty	declared	NotAboutItself	Excludes a desire whose object is that same desire
+disjoint(Bearer, Content, MentalState)	declared	DesireContentBearerDistinct	Would not fit a mind that is identified with the bundle of its states
+hasBearer rdfs:range Bearer	declared	ArtificialBearers	By its definition, a bearer is an organism or an artificial system. Denied by those for whom only organisms have desires
+isSatisfiedBy rdfs:range StateOfAffairs	declared	SatisfactionByStatesOfAffairs	May be contested by those who take objects to be the content of desires
+Belief rdfs:subClassOf MentalState	common ground		In the broad sense of MentalState
+ConditionalDesire rdfs:subClassOf Desire	common ground		What is disputed is how to state the content of a conditional desire, and not that it is a desire
+realizes rdf:type owl:IrreflexiveProperty	common ground		To be a case of something is to be a case of something else
+Besire rdfs:subClassOf MentalState	definition		Says what the word is used for. No axiom says that there are besires
+Besire rdfs:subClassOf [hasDirectionOfFit owl:minCardinality 2]	definition		Says what the word is used for. No axiom says that a desire is not a besire
+FirstOrderDesire rdfs:subClassOf Desire	definition		Says what the class is for
+SecondOrderDesire rdfs:subClassOf Desire	definition		Says what the class is for
+SecondOrderDesire rdfs:subClassOf [hasObjectAttitude owl:someValuesFrom Desire]	definition		A desire about a wish or a preference is of neither order here
+disjoint(FirstOrderDesire, SecondOrderDesire)	definition		First-order is defined as not being about a pro attitude. A desire about a desire and about something else is of second order
+IntrinsicDesire rdfs:subClassOf Desire	definition		Says what the class is for
+InstrumentalDesire rdfs:subClassOf Desire	definition		Says what the class is for. No axiom says that there are such desires
+MerelyInstrumentalDesire rdfs:subClassOf InstrumentalDesire	definition		Instrumental and nothing else
+MerelyInstrumentalDesire owl:disjointWith IntrinsicDesire	definition		'Merely' excludes being wanted for its own sake. Intrinsic and instrumental do not exclude each other
+RealizerDesire rdfs:subClassOf Desire	definition		Says what the class is for
+RealizerDesire rdfs:subClassOf [realizes owl:someValuesFrom IntrinsicDesire]	definition		As in the survey (section 2.2). A case of what is wanted only as a means is not covered
+realizes rdfs:domain RealizerDesire	definition		Says what the property is for
+realizes rdfs:range IntrinsicDesire	definition		Says what the property is for
+OccurrentDesire rdfs:subClassOf Desire	definition		Says what the class is for
+StandingDesire rdfs:subClassOf Desire	definition		Says what the class is for. That there are such desires is declared as StandingDesiresGenuine
+StateOfAffairsDesire rdfs:subClassOf Desire	definition		Says what the class is for
+StateOfAffairsDesire rdfs:subClassOf [hasContent owl:allValuesFrom StateOfAffairs]	definition		For desires whose contents are all of this kind
+ObjectDesire rdfs:subClassOf Desire	definition		Says what the class is for. It can be empty, as the majority view holds
+ObjectDesire rdfs:subClassOf [hasContent owl:allValuesFrom ObjectContentItem]	definition		For desires whose contents are all of this kind
+disjoint(ObjectDesire, StateOfAffairsDesire)	definition		A desire that has contents of both kinds is not excluded. It falls under neither class
+hasContent rdfs:domain MentalState	definition		The property is for mental states. Sentences and pictures have content in another sense
+hasContent rdfs:range Content	definition		Says what the property is for
+hasBearer rdfs:domain MentalState	definition		Says what the property is for
+hasDirectionOfFit rdfs:domain MentalState	definition		Says what the property is for
+hasDirectionOfFit rdfs:range DirectionOfFit	definition		Says what the property is for
+isSatisfiedBy rdfs:domain MentalState	definition		Beliefs and intentions can be satisfied too
+isSatisfied rdfs:domain MentalState	definition		As above
+isSatisfied rdfs:range xsd:boolean	definition		The property answers yes or no. It does not deny that a desire can be satisfied in part
+hasObjectAttitude rdfs:domain Desire	definition		Says what the property is for
+hasObjectAttitude rdfs:range ProAttitude	definition		The property is for desires about pro attitudes. A desire to believe something is described through its content
+hasStrength rdfs:domain Desire	definition		Says what the property is for. That a belief can be more or less firm is another matter
+hasStrength rdfs:range DesireStrength	definition		Says what the property is for
+isMeansTo rdfs:domain Desire	definition		Says what the property is for
+strongerThan rdfs:domain Desire	definition		Says what the property is for. preferredTo compares options
+strongerThan rdfs:range Desire	definition		Says what the property is for
+isInnate rdfs:domain Desire	definition		Says what the property is for
+isInnate rdfs:range xsd:boolean	definition		The property answers yes or no, and is optional
+isConscious rdfs:domain Desire	definition		Says what the property is for
+isConscious rdfs:range xsd:boolean	definition		The property answers yes or no, and is optional. It does not deny that consciousness has degrees

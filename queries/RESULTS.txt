@@ -1,75 +1,162 @@
-# OntoDesire query results (tool: rdflib 7.6.0)
-Triples core+commitments: 1064
-Triples core+commitments+audit: 1098
+# OntoDesire query results (rdflib 7.6.0)
+Triples in ontodesire-commitments.ttl: 253
+Triples in ontodesire-core.ttl + ontodesire-commitments.ttl: 1554
+Triples in ontodesire-core.ttl + ontodesire-commitments.ttl + ontodesire-theories.ttl: 1763
+Triples in commitments-audit.ttl: 38
 
-== queries/CQ-D1_nora_partitions.rq ==
-desire for a state of affairs | by content kind
-occurrent desire | by mode of manifestation
-first-order desire | by order
+== CQ01_positions.rq (over commitments-audit.ttl + ontodesire-commitments.ttl) ==
+term | axis | outcome | position | evidence
+http://purl.obolibrary.org/obo/MFOEM_000220 | category | takes | desire as occurrent affective episode | feeling of desire: 'A subjective affective feeling that involves attraction to an imagined state of affairs.' Subclasses distinguish anticipated pleasure (feeling of want, MFOEM:000221) from anticipated relief from discomfort (feeling of need, MFOEM:000222). Taxonomic placement (grounds of the categorial coding): MFOEM:000220 rdfs:subClassOf MFOEM:000006 'subjective affective feeling'.
+http://purl.obolibrary.org/obo/MFOEM_000220 | content | takes | desires are for states of affairs | feeling of desire: 'A subjective affective feeling that involves attraction to an imagined state of affairs.' Subclasses distinguish anticipated pleasure (feeling of want, MFOEM:000221) from anticipated relief from discomfort (feeling of need, MFOEM:000222). Taxonomic placement (grounds of the categorial coding): MFOEM:000220 rdfs:subClassOf MFOEM:000006 'subjective affective feeling'.
+http://purl.obolibrary.org/obo/MFOEM_000220 | theory | not fixed by the source |  | feeling of desire: 'A subjective affective feeling that involves attraction to an imagined state of affairs.' Subclasses distinguish anticipated pleasure (feeling of want, MFOEM:000221) from anticipated relief from discomfort (feeling of need, MFOEM:000222). Taxonomic placement (grounds of the categorial coding): MFOEM:000220 rdfs:subClassOf MFOEM:000006 'subjective affective feeling'.
+http://purl.obolibrary.org/obo/MF_0000045 | category | takes | desire as mental process | wanting: 'A mental process that involves thinking about a state of affairs that is not yet the case together with a desire for that state of affairs to come about.'
+http://purl.obolibrary.org/obo/MF_0000045 | content | takes | desires are for states of affairs | wanting: 'A mental process that involves thinking about a state of affairs that is not yet the case together with a desire for that state of affairs to come about.'
+http://purl.obolibrary.org/obo/MF_0000045 | theory | not fixed by the source |  | wanting: 'A mental process that involves thinking about a state of affairs that is not yet the case together with a desire for that state of affairs to come about.'
+https://w3id.org/fossr/ontology/bdi/Desire | category | takes | desire as state type occupying a causal role | 'The Desire class represents a motivational mental state of an agent [...] unlike intentions, they do not imply a commitment to act. Desires serve as the driving force behind an agent's decision-making process.' Axioms: Desire rdfs:subClassOf MentalState, [isMotivatedBy some Belief], [hasPart only Desire], [isDesireOf exactly 1 Agent]; the ontology separately models DesireProcess (a MentalProcess) and DesireProcessing activities that modify Desire states.
+https://w3id.org/fossr/ontology/bdi/Desire | theory | not fixed by the source |  | 'The Desire class represents a motivational mental state of an agent [...] unlike intentions, they do not imply a commitment to act. Desires serve as the driving force behind an agent's decision-making process.' Axioms: Desire rdfs:subClassOf MentalState, [isMotivatedBy some Belief], [hasPart only Desire], [isDesireOf exactly 1 Agent]; the ontology separately models DesireProcess (a MentalProcess) and DesireProcessing activities that modify Desire states.
+https://w3id.org/ontodesire#proxy-UFOC-Desire | category | takes | desire as mental moment (trope) inhering in an agent | UFO-C: desire is a mental moment inhering in an agent, referring to 'the world as the agent would like it to be'; all mental moments have propositional content (Guizzardi et al., 2022; Guizzardi et al., 2020).
+https://w3id.org/ontodesire#proxy-UFOC-Desire | content | takes | desires are for states of affairs | UFO-C: desire is a mental moment inhering in an agent, referring to 'the world as the agent would like it to be'; all mental moments have propositional content (Guizzardi et al., 2022; Guizzardi et al., 2020).
+https://w3id.org/ontodesire#proxy-UFOC-Desire | theory | not fixed by the source |  | UFO-C: desire is a mental moment inhering in an agent, referring to 'the world as the agent would like it to be'; all mental moments have propositional content (Guizzardi et al., 2022; Guizzardi et al., 2020).
+https://w3id.org/sumo/kb/desires | content | takes | desires are for states of affairs | (instance desires PropositionalAttitude) (domain desires 1 CognitiveAgent) (domain desires 2 Formula); wants is an ObjectAttitude, and (=> (and (wants ?AGENT ?OBJ) (instance ?OBJ Object)) (desires ?AGENT (possesses ?AGENT ?OBJ))).
+https://w3id.org/sumo/kb/desires | theory | not fixed by the source |  | (instance desires PropositionalAttitude) (domain desires 1 CognitiveAgent) (domain desires 2 Formula); wants is an ObjectAttitude, and (=> (and (wants ?AGENT ?OBJ) (instance ?OBJ Object)) (desires ?AGENT (possesses ?AGENT ?OBJ))).
 
-== queries/CQ-M1_marks_per_theory.rq ==
-Davidsonian interpretationism | disposition to take the actions one believes conducive to p; disposition to pleasure at its seeming that p, displeasure at its seeming that not-p; disposition to believe that p is good; disposition to have attention drawn to reasons in favour of p
-Lewisian functionalism | disposition to take the actions one believes conducive to p; disposition to pleasure at its seeming that p, displeasure at its seeming that not-p; disposition to believe that p is good; disposition to have attention drawn to reasons in favour of p; capture of attention by information bearing on whether p
-caring theory | disposition to take the actions one believes conducive to p; disposition to pleasure at its seeming that p, displeasure at its seeming that not-p; disposition to have attention drawn to reasons in favour of p
-desire as belief in the good | disposition to believe that p is good
-desire as perception of the good | disposition for p to appear good (perceptually or quasi-perceptually)
-directed-attention theory | disposition to have attention drawn to reasons in favour of p
-hedonic dispositional theory | disposition to pleasure at its seeming that p, displeasure at its seeming that not-p
-hedonic neural-identity theory | disposition to pleasure at its seeming that p, displeasure at its seeming that not-p
-reward-learning theory | use of representations of p to drive reward-based learning
-simple action-dispositional theory | disposition to take the actions one believes conducive to p
-sophisticated action-dispositional theory | disposition to take the actions one believes conducive to p
-teleofunctional action theory | having the (biological) function of producing action
+== CQ02_open_axes.rq (over commitments-audit.ttl + ontodesire-commitments.ttl) ==
+term | axis | openBecause | evidence
+http://purl.obolibrary.org/obo/MFOEM_000220 | theory | the source does not settle it | feeling of desire: 'A subjective affective feeling that involves attraction to an imagined state of affairs.' Subclasses distinguish anticipated pleasure (feeling of want, MFOEM:000221) from anticipated relief from discomfort (feeling of need, MFOEM:000222). Taxonomic placement (grounds of the categorial coding): MFOEM:000220 rdfs:subClassOf MFOEM:000006 'subjective affective feeling'.
+http://purl.obolibrary.org/obo/MF_0000045 | theory | the source does not settle it | wanting: 'A mental process that involves thinking about a state of affairs that is not yet the case together with a desire for that state of affairs to come about.'
+https://w3id.org/fossr/ontology/bdi/Desire | theory | the source does not settle it | 'The Desire class represents a motivational mental state of an agent [...] unlike intentions, they do not imply a commitment to act. Desires serve as the driving force behind an agent's decision-making process.' Axioms: Desire rdfs:subClassOf MentalState, [isMotivatedBy some Belief], [hasPart only Desire], [isDesireOf exactly 1 Agent]; the ontology separately models DesireProcess (a MentalProcess) and DesireProcessing activities that modify Desire states.
+https://w3id.org/ontodesire#proxy-UFOC-Desire | theory | the source does not settle it | UFO-C: desire is a mental moment inhering in an agent, referring to 'the world as the agent would like it to be'; all mental moments have propositional content (Guizzardi et al., 2022; Guizzardi et al., 2020).
+https://w3id.org/sumo/kb/desires | theory | the source does not settle it | (instance desires PropositionalAttitude) (domain desires 1 CognitiveAgent) (domain desires 2 Formula); wants is an ObjectAttitude, and (=> (and (wants ?AGENT ?OBJ) (instance ?OBJ Object)) (desires ?AGENT (possesses ?AGENT ?OBJ))).
 
-== queries/CQ-M2_objections.rq ==
+== CQ03_own_positions.rq (over ontodesire-core.ttl + ontodesire-commitments.ttl) ==
+subject | kind | position | evidence
+desire | leaves open | categorial-stance axis | skos:definition of MentalState: 'Whatever belongs to a mind: states in the narrow sense, and also dispositions, episodes and processes.' No axiom says which of these a desire is.
+desire | leaves open | content-stance axis | StateOfAffairsDesire rdfs:subClassOf Desire; ObjectDesire rdfs:subClassOf Desire. No axiom says that every desire falls under the first, or that some fall under the second.
+desire | leaves open | theory-family (essence-level) axis | skos:definition of Desire: 'Deliberately underdetermined: the essential nature of desire is what the reified theories in this ontology disagree about.'
+bearer | takes | an artificial system can have desires | hasBearer rdfs:range Bearer; skos:definition of Bearer: 'An agent that can have mental states: an organism or an artificial system.'
+belief | takes | every belief has mind-to-world direction of fit | Belief rdfs:subClassOf [hasDirectionOfFit owl:hasValue MindToWorld]
+desire | takes | a desire has at most one strength | Desire rdfs:subClassOf [hasStrength owl:maxCardinality 1]
+desire | takes | every desire has exactly one bearer | Desire rdfs:subClassOf [hasBearer owl:cardinality 1]
+desire | takes | every desire has some content | Desire rdfs:subClassOf [hasContent owl:minCardinality 1]
+desire | takes | every desire has world-to-mind direction of fit | Desire rdfs:subClassOf [hasDirectionOfFit owl:hasValue WorldToMind]
+desire | takes | every desire is a pro attitude, and so a mental state | Desire rdfs:subClassOf ProAttitude; ProAttitude rdfs:subClassOf MentalState
+desire | takes | standing desires are genuine desires, and every desire is occurrent or standing | Desire owl:equivalentClass owl:unionOf(OccurrentDesire, StandingDesire); disjoint(OccurrentDesire, StandingDesire)
+has as object (a lower-order attitude) | takes | no desire is about itself | hasObjectAttitude rdf:type owl:IrreflexiveProperty
+instrumental desire | takes | what is wanted as a means serves another desire | InstrumentalDesire rdfs:subClassOf [isMeansTo owl:someValuesFrom Desire]; isMeansTo rdfs:range Desire
+is means to | takes | a means to a means is a means | isMeansTo rdf:type owl:TransitiveProperty
+is satisfied by | takes | satisfaction conditions are states of affairs | isSatisfiedBy rdfs:range StateOfAffairs
+mental state | takes | a desire, its content and its bearer are three things | disjoint(Bearer, Content, MentalState)
+proposition | takes | propositions modelled as states of affairs | Proposition rdfs:subClassOf StateOfAffairs
+strength degree | takes | the strength of a desire can be given as a number | strengthDegree rdfs:range xsd:decimal; strengthDegree rdfs:domain DesireStrength
+stronger than | takes | being stronger than is transitive | strongerThan rdf:type owl:TransitiveProperty
+
+== CQ04_compare_terms.rq (over commitments-audit.ttl + ontodesire-commitments.ttl) ==
+a | b | axis | result | positionA | positionB | ifTheyMeanTheSame
+http://purl.obolibrary.org/obo/MFOEM_000220 | http://purl.obolibrary.org/obo/MF_0000045 | category | one is a case of the other | desire as occurrent affective episode | desire as mental process | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | http://purl.obolibrary.org/obo/MF_0000045 | content | same | desires are for states of affairs | desires are for states of affairs | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | http://purl.obolibrary.org/obo/MF_0000045 | theory | open |  |  | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | https://w3id.org/fossr/ontology/bdi/Desire | category | different | desire as occurrent affective episode | desire as state type occupying a causal role | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | https://w3id.org/fossr/ontology/bdi/Desire | content | not audited | desires are for states of affairs |  | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | https://w3id.org/fossr/ontology/bdi/Desire | theory | open |  |  | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | https://w3id.org/ontodesire#proxy-UFOC-Desire | category | different | desire as occurrent affective episode | desire as mental moment (trope) inhering in an agent | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | https://w3id.org/ontodesire#proxy-UFOC-Desire | content | same | desires are for states of affairs | desires are for states of affairs | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | https://w3id.org/ontodesire#proxy-UFOC-Desire | theory | open |  |  | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | https://w3id.org/sumo/kb/desires | category | not audited | desire as occurrent affective episode |  | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | https://w3id.org/sumo/kb/desires | content | same | desires are for states of affairs | desires are for states of affairs | 
+http://purl.obolibrary.org/obo/MFOEM_000220 | https://w3id.org/sumo/kb/desires | theory | open |  |  | 
+http://purl.obolibrary.org/obo/MF_0000045 | https://w3id.org/fossr/ontology/bdi/Desire | category | different | desire as mental process | desire as state type occupying a causal role | 
+http://purl.obolibrary.org/obo/MF_0000045 | https://w3id.org/fossr/ontology/bdi/Desire | content | not audited | desires are for states of affairs |  | 
+http://purl.obolibrary.org/obo/MF_0000045 | https://w3id.org/fossr/ontology/bdi/Desire | theory | open |  |  | 
+http://purl.obolibrary.org/obo/MF_0000045 | https://w3id.org/ontodesire#proxy-UFOC-Desire | category | different | desire as mental process | desire as mental moment (trope) inhering in an agent | 
+http://purl.obolibrary.org/obo/MF_0000045 | https://w3id.org/ontodesire#proxy-UFOC-Desire | content | same | desires are for states of affairs | desires are for states of affairs | 
+http://purl.obolibrary.org/obo/MF_0000045 | https://w3id.org/ontodesire#proxy-UFOC-Desire | theory | open |  |  | 
+http://purl.obolibrary.org/obo/MF_0000045 | https://w3id.org/sumo/kb/desires | category | not audited | desire as mental process |  | 
+http://purl.obolibrary.org/obo/MF_0000045 | https://w3id.org/sumo/kb/desires | content | same | desires are for states of affairs | desires are for states of affairs | 
+http://purl.obolibrary.org/obo/MF_0000045 | https://w3id.org/sumo/kb/desires | theory | open |  |  | 
+https://w3id.org/fossr/ontology/bdi/Desire | https://w3id.org/ontodesire#proxy-UFOC-Desire | category | different | desire as state type occupying a causal role | desire as mental moment (trope) inhering in an agent | 
+https://w3id.org/fossr/ontology/bdi/Desire | https://w3id.org/ontodesire#proxy-UFOC-Desire | content | not audited |  | desires are for states of affairs | 
+https://w3id.org/fossr/ontology/bdi/Desire | https://w3id.org/ontodesire#proxy-UFOC-Desire | theory | open |  |  | 
+https://w3id.org/fossr/ontology/bdi/Desire | https://w3id.org/sumo/kb/desires | category | not audited | desire as state type occupying a causal role |  | 
+https://w3id.org/fossr/ontology/bdi/Desire | https://w3id.org/sumo/kb/desires | content | not audited |  | desires are for states of affairs | 
+https://w3id.org/fossr/ontology/bdi/Desire | https://w3id.org/sumo/kb/desires | theory | open |  |  | 
+https://w3id.org/ontodesire#proxy-UFOC-Desire | https://w3id.org/sumo/kb/desires | category | not audited | desire as mental moment (trope) inhering in an agent |  | 
+https://w3id.org/ontodesire#proxy-UFOC-Desire | https://w3id.org/sumo/kb/desires | content | same | desires are for states of affairs | desires are for states of affairs | 
+https://w3id.org/ontodesire#proxy-UFOC-Desire | https://w3id.org/sumo/kb/desires | theory | open |  |  | 
+
+== CQ07_constitutive_marks.rq (over ontodesire-core.ttl + ontodesire-commitments.ttl) ==
+theory | mark | condition | sharedWith
+Davidsonian interpretationism | acting so that p |  | simple action-dispositional theory; sophisticated action-dispositional theory; teleofunctional action theory; Lewisian functionalism; caring theory
+Davidsonian interpretationism | attention to information about p |  | Lewisian functionalism
+Davidsonian interpretationism | attention to reasons for p |  | directed-attention theory; Lewisian functionalism; caring theory
+Davidsonian interpretationism | pleasure at p |  | hedonic dispositional theory; hedonic neural-identity theory; Lewisian functionalism; caring theory
+Davidsonian interpretationism | the value of p |  | desire as belief in the good; desire as perception of the good; Lewisian functionalism
+Lewisian functionalism | acting so that p |  | simple action-dispositional theory; sophisticated action-dispositional theory; teleofunctional action theory; Davidsonian interpretationism; caring theory
+Lewisian functionalism | attention to information about p |  | Davidsonian interpretationism
+Lewisian functionalism | attention to reasons for p |  | directed-attention theory; Davidsonian interpretationism; caring theory
+Lewisian functionalism | pleasure at p |  | hedonic dispositional theory; hedonic neural-identity theory; Davidsonian interpretationism; caring theory
+Lewisian functionalism | the value of p |  | desire as belief in the good; desire as perception of the good; Davidsonian interpretationism
+caring theory | acting so that p |  | simple action-dispositional theory; sophisticated action-dispositional theory; teleofunctional action theory; Lewisian functionalism; Davidsonian interpretationism
+caring theory | attention to reasons for p |  | directed-attention theory; Lewisian functionalism; Davidsonian interpretationism
+caring theory | pleasure at p |  | hedonic dispositional theory; hedonic neural-identity theory; Lewisian functionalism; Davidsonian interpretationism
+desire as belief in the good | the value of p |  | desire as perception of the good; Lewisian functionalism; Davidsonian interpretationism
+desire as perception of the good | the value of p |  | desire as belief in the good; Lewisian functionalism; Davidsonian interpretationism
+directed-attention theory | attention to reasons for p |  | Lewisian functionalism; Davidsonian interpretationism; caring theory
+hedonic dispositional theory | pleasure at p |  | hedonic neural-identity theory; Lewisian functionalism; Davidsonian interpretationism; caring theory
+hedonic neural-identity theory | pleasure at p |  | hedonic dispositional theory; Lewisian functionalism; Davidsonian interpretationism; caring theory
+reward-learning theory | learning from p as a reward |  | 
+simple action-dispositional theory | acting so that p |  | sophisticated action-dispositional theory; teleofunctional action theory; Lewisian functionalism; Davidsonian interpretationism; caring theory
+sophisticated action-dispositional theory | acting so that p | what one believes about the means | simple action-dispositional theory; teleofunctional action theory; Lewisian functionalism; Davidsonian interpretationism; caring theory
+teleofunctional action theory | acting so that p |  | simple action-dispositional theory; sophisticated action-dispositional theory; Lewisian functionalism; Davidsonian interpretationism; caring theory
+
+== CQ08_desire_under_theory.rq (over ontodesire-core.ttl + ontodesire-commitments.ttl + ontodesire-theories.ttl) ==
+theory | category | class | definition
+hedonic dispositional theory | desire as disposition | https://w3id.org/ontodesire#HedonicDispositionalDesire | A desire that is a disposition to be pleased when what is desired seems to be the case and displeased when it does not.
+simple action-dispositional theory | desire as disposition | https://w3id.org/ontodesire#SimpleActionDispositionalDesire | A desire that is a disposition to do things that would make what is desired the case.
+sophisticated action-dispositional theory | desire as disposition | https://w3id.org/ontodesire#SophisticatedActionDispositionalDesire | A desire that is a disposition to do whatever one believes would make what is desired the case.
+desire as belief in the good | desire as doxastic state (a kind of belief) | https://w3id.org/ontodesire#EvaluativeBeliefDesire | A desire that is a belief that what is desired is good, or that there is reason to bring it about.
+desire as perception of the good | desire as high-level perceptual state | https://w3id.org/ontodesire#EvaluativePerceptionDesire | A desire that is a perceptual state in which what is desired looks good.
+directed-attention theory | desire as mental process | https://w3id.org/ontodesire#AttentionBasedDesire | A desire that is a process of insistent attention to what is desired and to what speaks for it.
+hedonic neural-identity theory | desire as occurrent affective episode | https://w3id.org/ontodesire#HedonicEpisodeDesire | A desire that is an episode of pleasure.
+reward-learning theory | desire as reward-learning mechanism | https://w3id.org/ontodesire#RewardLearningDesire | A desire that is a mechanism of learning in which representations of what is desired act as rewards.
+Davidsonian interpretationism | desire as state of the whole organism | https://w3id.org/ontodesire#InterpretedDesire | A desire that is a state of the whole organism, which the organism is in because its behaviour is rightly interpreted as showing the desire.
+Lewisian functionalism | desire as state type occupying a causal role | https://w3id.org/ontodesire#FunctionalRoleDesire | A desire that is an inner state of a type that has enough of the causes and effects that are typical of desire.
+caring theory | desire as state type occupying a causal role | https://w3id.org/ontodesire#CaringDesire | A desire that is a state of caring about someone or something.
+teleofunctional action theory | desire as state with a biological function | https://w3id.org/ontodesire#TeleofunctionalDesire | A desire that is a state with the biological function of producing actions that would make what is desired the case.
+
+== CQ09_objections.rq (over ontodesire-core.ttl + ontodesire-commitments.ttl) ==
+objection | relation | theory
 Lewis's decision-theoretic objection | suffered by | desire as belief in the good
 Lewis's decision-theoretic objection | answered by | desire as perception of the good
 a priori implausibility objection | suffered by | reward-learning theory
 behavioral tic objection | suffered by | simple action-dispositional theory
 causal priority of desire over pleasure | suffered by | hedonic dispositional theory
+causal priority of desire over pleasure | suffered by | hedonic neural-identity theory
 double fault objection (Stampe) | suffered by | sophisticated action-dispositional theory
 double fault objection (Stampe) | answered by | teleofunctional action theory
+motivating belief-in-good objection | suffered by | simple action-dispositional theory
 motivating belief-in-good objection | suffered by | sophisticated action-dispositional theory
 motivating belief-in-good objection | suffered by | teleofunctional action theory
 narrow attentional focus objection | suffered by | directed-attention theory
 non-human animal objection | suffered by | desire as belief in the good
 non-human animal objection | suffered by | desire as perception of the good
+unactionable desires objection | suffered by | simple action-dispositional theory
 unactionable desires objection | suffered by | sophisticated action-dispositional theory
+unactionable desires objection | suffered by | teleofunctional action theory
 
-== queries/CQ-M3_categories.rq ==
-simple action-dispositional theory | desire as disposition
-sophisticated action-dispositional theory | desire as disposition
-hedonic dispositional theory | desire as disposition to occurrent affective states
-desire as belief in the good | desire as doxastic state (a kind of belief)
-desire as perception of the good | desire as high-level perceptual state
-directed-attention theory | desire as mental process
-hedonic neural-identity theory | desire as occurrent affective episode
-reward-learning theory | desire as reward-learning mechanism
-Davidsonian interpretationism | desire as state type occupying a causal role
-Lewisian functionalism | desire as state type occupying a causal role
-caring theory | desire as state type occupying a causal role
-teleofunctional action theory | desire as state with a biological function
+== CQ10_bearer_and_content.rq (over ontodesire-core.ttl + ontodesire-commitments.ttl) ==
+desire | bearer | content
+Nora's desire for tea | Nora | Nora drinks a cup of tea soon
+Nora's standing desire to try new teas | Nora | Nora tries teas she has not tried before
+a father's desire for his child's welfare | a father | the child does well
+a father's desire to sleep well | a father | the father sleeps well
 
-== queries/CQ-M4_audited_commitments.rq ==
-http://purl.obolibrary.org/obo/MFOEM_000220 | NO ATTRIBUTABLE commitment on | theory-family (essence-level) axis
-http://purl.obolibrary.org/obo/MFOEM_000220 | categorial stance | desire as occurrent affective episode
-http://purl.obolibrary.org/obo/MFOEM_000220 | content stance | desires are for states of affairs
-http://purl.obolibrary.org/obo/MF_0000045 | NO ATTRIBUTABLE commitment on | theory-family (essence-level) axis
-http://purl.obolibrary.org/obo/MF_0000045 | categorial stance | desire as mental process
-http://purl.obolibrary.org/obo/MF_0000045 | content stance | desires are for states of affairs
-https://w3id.org/fossr/ontology/bdi/Desire | NO ATTRIBUTABLE commitment on | theory-family (essence-level) axis
-https://w3id.org/fossr/ontology/bdi/Desire | categorial stance | desire as state type occupying a causal role
-https://w3id.org/ontodesire#proxy-UFOC-Desire | DECLARED BY SOURCE on | categorial-stance axis
-https://w3id.org/ontodesire#proxy-UFOC-Desire | NO ATTRIBUTABLE commitment on | theory-family (essence-level) axis
-https://w3id.org/ontodesire#proxy-UFOC-Desire | categorial stance | desire as mental moment (trope) inhering in an agent
-https://w3id.org/ontodesire#proxy-UFOC-Desire | content stance | desires are for states of affairs
-https://w3id.org/sumo/kb/desires | NO ATTRIBUTABLE commitment on | theory-family (essence-level) axis
-https://w3id.org/sumo/kb/desires | content stance | desires are for states of affairs
+== CQ11_standing_or_occurrent.rq (over ontodesire-core.ttl + ontodesire-commitments.ttl) ==
+desire | manifestation
+Nora's desire for tea | occurrent desire
+Nora's standing desire to try new teas | standing desire
 
-== queries/CQ-M5_self_declared.rq ==
-desire | deliberate neutrality | theory-family (essence-level) axis | skos:definition of Desire: 'Deliberately underdetermined: the essential nature of desire is what the reified theories in this ontology disagree about.'
-desire | structural commitment | every desire has exactly one bearer | Desire rdfs:subClassOf [ owl:onProperty hasBearer ; owl:cardinality 1 ] (this module, Section 12).
-desire | structural commitment | every desire has world-to-mind direction of fit | Desire rdfs:subClassOf [ owl:onProperty hasDirectionOfFit ; owl:hasValue WorldToMind ] (this module, Section 7). The axiom is universal, not exclusive: nothing caps hasDirectionOfFit, so a desire may consistently also bear mind-to-world fit.
-desire | structural commitment | standing desires are genuine desires, and every desire is occurrent or standing | Desire owl:equivalentClass [ owl:unionOf ( OccurrentDesire StandingDesire ) ] (this module, Section 3.3).
-is satisfied by | structural commitment | satisfaction conditions are states of affairs | isSatisfiedBy rdfs:range StateOfAffairs (this module, Section 10).
-proposition | structural commitment | propositions modelled as states of affairs | Proposition rdfs:subClassOf StateOfAffairs (this module, Section 1).
+== CQ12_own_sake_or_means.rq (over ontodesire-core.ttl + ontodesire-commitments.ttl) ==
+desire | wanted | meansTo
+Nora's standing desire to try new teas | for its own sake | 
+a father's desire for his child's welfare | as a means | a father's desire to sleep well
+a father's desire for his child's welfare | for its own sake | 

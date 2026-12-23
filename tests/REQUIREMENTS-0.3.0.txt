@@ -3,7 +3,7 @@
 [FAIL] NFR2 each theory is consistent with the core: no ontodesire-theories.ttl
 [FAIL] NFR3 positions name their evidence, theories their source: 12 theories without a source
 [FAIL] NFR4 no theory is imposed: no ontodesire-theories.ttl
-[FAIL] NFR5 identifiers persist: no page for the version IRI of 0.3.0
+[FAIL] NFR5 identifiers persist: no page for /0.3.0, /commitments/0.3.0
 [FAIL] CQ1 position of a term, with the evidence: BDI Desire, category: expected a state as opposed to a process, got 'categorial stance desire as state type occupying a causal role'
 [FAIL] CQ2 open axes, and who left them open: Toyoshima et al. leave the content open and say so; no such row
 [FAIL] CQ3 positions of OntoDesire itself: that a desire has some content is an axiom of the core and is not declared

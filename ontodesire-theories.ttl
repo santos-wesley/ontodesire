@@ -1,0 +1,262 @@
+@prefix odsr: <https://w3id.org/ontodesire#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+##################################################################
+# OntoDesire Theories Module
+#
+# Classes for what each theory takes a desire to be. The module is
+# optional: it imports the core, and the core does not import it.
+#
+# There are two classes for each theory.
+#
+#   1. The KIND of thing that the theory says a desire is, such as a
+#      disposition to act. Things of that kind can exist whether the
+#      theory is true or not, and nothing here says that they are
+#      desires. Three of the kinds were already in the core
+#      (BeliefInTheGood, AppearanceOfGood, Caring).
+#
+#   2. The READING of desire, such as action-dispositional desire: a
+#      desire that is of that kind. This is the class to use and to
+#      specialize if you accept the theory. odsr:readingClass links
+#      the theory to it.
+#
+# The thesis of a theory, that EVERY desire is of its kind, is not
+# here, because the module takes no side. If you accept a theory,
+# add its thesis to your own ontology. For the sophisticated theory
+# of action it is:
+#
+#     odsr:Desire rdfs:subClassOf odsr:BeliefGuidedDispositionToAct .
+#
+# A reasoner then finds with which other axioms it conflicts.
+#
+# About categories the module assumes one thing, and declares it:
+# nothing is both a disposition and an occurrence. The results on
+# which theories can be true together depend on it
+# (tests/REQUIREMENTS.txt, CQ5).
+##################################################################
+
+<https://w3id.org/ontodesire/theories> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontodesire> ;
+    dct:title "OntoDesire Theories Module"@en ;
+    dct:description "Classes for what each of twelve theories takes a desire to be, for those who accept a theory or want to compare some. Part of OntoDesire."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source <https://plato.stanford.edu/entries/desire/> ;
+    dct:creator <https://orcid.org/0000-0003-4405-349X> ;
+    vann:preferredNamespacePrefix "odsr" ;
+    vann:preferredNamespaceUri "https://w3id.org/ontodesire#" ;
+    owl:versionInfo "0.4.0" ;
+    owl:versionIRI <https://w3id.org/ontodesire/theories/0.4.0> .
+
+# Borrowed annotation properties (OWL 2 DL requires every property in use to be
+# declared).
+dct:creator a owl:AnnotationProperty .
+dct:description a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+dct:source a owl:AnnotationProperty .
+dct:title a owl:AnnotationProperty .
+skos:altLabel a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:scopeNote a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+odsr:readingClass a owl:AnnotationProperty ;
+    rdfs:label "reading class"@en ;
+    skos:definition "Links a theory of desire to the class of the desires that are what the theory says a desire is."@en .
+
+##################################################################
+# 1. THE ONE ASSUMPTION ABOUT CATEGORIES
+##################################################################
+
+odsr:Disposition a owl:Class ;
+    rdfs:label "disposition"@en ;
+    skos:definition "Something that can exist without being exercised: whoever has it would, in suitable conditions, act or feel in a certain way."@en ;
+    owl:disjointWith odsr:Occurrence ;
+    odsr:commitsToStructuralStance odsr:DispositionsAreNotOccurrences .
+
+odsr:Occurrence a owl:Class ;
+    rdfs:label "occurrence"@en ;
+    skos:definition "Something that happens: an episode, an event or a process."@en ;
+    skos:scopeNote "Not to be confused with occurrent desire. A disposition that is at work at the moment is an occurrent desire, and not an occurrence."@en .
+
+[] a owl:Axiom ;
+    owl:annotatedSource odsr:Disposition ;
+    owl:annotatedProperty odsr:commitsToStructuralStance ;
+    owl:annotatedTarget odsr:DispositionsAreNotOccurrences ;
+    odsr:commitmentEvidence "Disposition owl:disjointWith Occurrence" ;
+    odsr:commitmentNote "Upper ontologies that separate continuants from occurrents, such as BFO, accept it. No assumption is made about whether a state is an occurrence. If states were a third category that excludes both, more theories would exclude each other." .
+
+##################################################################
+# 2. THEORY BY THEORY
+##################################################################
+
+#### 2.1 Simple theory of action ####
+
+odsr:DispositionToAct a owl:Class ;
+    rdfs:subClassOf odsr:MentalState , odsr:Disposition ;
+    rdfs:label "disposition to act"@en ;
+    skos:definition "A disposition to do things that would make something the case, whatever one believes about those things."@en .
+
+odsr:SimpleActionDispositionalDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:DispositionToAct ) ] ;
+    rdfs:label "simple action-dispositional desire"@en ;
+    skos:definition "A desire that is a disposition to do things that would make what is desired the case."@en .
+
+odsr:SimpleActionDispositional odsr:readingClass odsr:SimpleActionDispositionalDesire .
+
+#### 2.2 Sophisticated theory of action ####
+
+odsr:BeliefGuidedDispositionToAct a owl:Class ;
+    rdfs:subClassOf odsr:MentalState , odsr:Disposition ;
+    rdfs:label "belief-guided disposition to act"@en ;
+    skos:definition "A disposition to do whatever one believes would make something the case."@en ;
+    skos:scopeNote "Not a kind of DispositionToAct: if one's beliefs are false, what one is disposed to do would not make the thing the case."@en .
+
+odsr:SophisticatedActionDispositionalDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:BeliefGuidedDispositionToAct ) ] ;
+    rdfs:label "sophisticated action-dispositional desire"@en ;
+    skos:altLabel "action-dispositional desire"@en ;
+    skos:definition "A desire that is a disposition to do whatever one believes would make what is desired the case."@en .
+
+odsr:SophisticatedActionDispositional odsr:readingClass odsr:SophisticatedActionDispositionalDesire .
+
+#### 2.3 Teleofunctional theory of action ####
+
+odsr:StateWithActionFunction a owl:Class ;
+    rdfs:subClassOf odsr:MentalState ;
+    rdfs:label "state with the function of producing action"@en ;
+    skos:definition "A mental state that has the biological function of producing actions that would make something the case, whether or not it ever does."@en .
+
+odsr:TeleofunctionalDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:StateWithActionFunction ) ] ;
+    rdfs:label "teleofunctional desire"@en ;
+    skos:definition "A desire that is a state with the biological function of producing actions that would make what is desired the case."@en .
+
+odsr:Teleofunctional odsr:readingClass odsr:TeleofunctionalDesire .
+
+#### 2.4 Hedonic theory, dispositional ####
+
+odsr:HedonicDisposition a owl:Class ;
+    rdfs:subClassOf odsr:MentalState , odsr:Disposition ;
+    rdfs:label "hedonic disposition"@en ;
+    skos:definition "A disposition to be pleased when something seems to be the case and displeased when it does not."@en ;
+    skos:scopeNote "Toyoshima, Barton and Grenier (2020, p. 150) write it as a disposition with two parts, one to take pleasure and one to take displeasure. It is a single class here."@en .
+
+odsr:HedonicDispositionalDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:HedonicDisposition ) ] ;
+    rdfs:label "hedonic-dispositional desire"@en ;
+    skos:definition "A desire that is a disposition to be pleased when what is desired seems to be the case and displeased when it does not."@en .
+
+odsr:HedonicDispositional odsr:readingClass odsr:HedonicDispositionalDesire .
+
+#### 2.5 Hedonic theory, neural identity ####
+
+odsr:EpisodeOfPleasure a owl:Class ;
+    rdfs:subClassOf odsr:Pleasure , odsr:Occurrence ;
+    rdfs:label "episode of pleasure"@en ;
+    skos:definition "Pleasure that one feels at some time, as something that happens."@en ;
+    skos:scopeNote "The theory also says that these episodes are activity of the reward system of the brain. The class leaves that out, because it is not needed to say what kind of thing a desire is."@en .
+
+odsr:HedonicEpisodeDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:EpisodeOfPleasure ) ] ;
+    rdfs:label "desire as an episode of pleasure"@en ;
+    skos:definition "A desire that is an episode of pleasure."@en .
+
+odsr:HedonicNeural odsr:readingClass odsr:HedonicEpisodeDesire .
+
+#### 2.6 Desire as belief in the good ####
+
+# The kind is odsr:BeliefInTheGood, in the core.
+
+odsr:EvaluativeBeliefDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:BeliefInTheGood ) ] ;
+    rdfs:label "desire as a belief in the good"@en ;
+    skos:definition "A desire that is a belief that what is desired is good, or that there is reason to bring it about."@en .
+
+odsr:DesireAsBeliefInGood odsr:readingClass odsr:EvaluativeBeliefDesire .
+
+#### 2.7 Desire as perception of the good ####
+
+# The kind is odsr:AppearanceOfGood, in the core.
+
+odsr:EvaluativePerceptionDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:AppearanceOfGood ) ] ;
+    rdfs:label "desire as a perception of the good"@en ;
+    skos:definition "A desire that is a perceptual state in which what is desired looks good."@en .
+
+odsr:DesireAsPerceptionOfGood odsr:readingClass odsr:EvaluativePerceptionDesire .
+
+#### 2.8 Directed attention ####
+
+odsr:ProcessOfInsistentAttention a owl:Class ;
+    rdfs:subClassOf odsr:MentalState , odsr:Occurrence ;
+    rdfs:label "process of insistent attention"@en ;
+    skos:definition "A process in which the thought of something comes back again and again in an attractive light, and one keeps noticing what speaks for it."@en .
+
+odsr:AttentionBasedDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:ProcessOfInsistentAttention ) ] ;
+    rdfs:label "attention-based desire"@en ;
+    skos:definition "A desire that is a process of insistent attention to what is desired and to what speaks for it."@en .
+
+odsr:DirectedAttention odsr:readingClass odsr:AttentionBasedDesire .
+
+#### 2.9 Reward learning ####
+
+odsr:RewardLearningMechanism a owl:Class ;
+    rdfs:subClassOf odsr:MentalState ;
+    rdfs:label "reward-learning mechanism"@en ;
+    skos:definition "A mechanism of learning in which representations of something act as rewards."@en ;
+    skos:scopeNote "Placed under MentalState in its broad sense, in which it covers whatever belongs to a mind."@en .
+
+odsr:RewardLearningDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:RewardLearningMechanism ) ] ;
+    rdfs:label "reward-learning desire"@en ;
+    skos:definition "A desire that is a mechanism of learning in which representations of what is desired act as rewards."@en .
+
+odsr:RewardLearningTheory odsr:readingClass odsr:RewardLearningDesire .
+
+#### 2.10 Functionalism ####
+
+odsr:StateWithDesireRole a owl:Class ;
+    rdfs:subClassOf odsr:MentalState ;
+    rdfs:label "state with the causal role of desire"@en ;
+    skos:definition "An inner state of a type that has enough of the causes and effects that are typical of desire."@en ;
+    skos:scopeNote "Which causes and effects count, and how many are enough, the theory leaves open. The marks of the theory give those that the survey mentions."@en .
+
+odsr:FunctionalRoleDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:StateWithDesireRole ) ] ;
+    rdfs:label "desire as a causal-role state"@en ;
+    skos:definition "A desire that is an inner state of a type that has enough of the causes and effects that are typical of desire."@en .
+
+odsr:LewisianFunctionalism odsr:readingClass odsr:FunctionalRoleDesire .
+
+#### 2.11 Interpretationism ####
+
+odsr:InterpretedStateOfOrganism a owl:Class ;
+    rdfs:subClassOf odsr:MentalState ;
+    rdfs:label "interpreted state of the whole organism"@en ;
+    skos:definition "A state of a whole organism, which the organism is in because its behaviour is rightly interpreted that way."@en ;
+    skos:scopeNote "Not a kind of StateWithDesireRole. The theory denies that such states are inner states with causes and effects of their own, but no axiom here separates the two classes."@en .
+
+odsr:InterpretedDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:InterpretedStateOfOrganism ) ] ;
+    rdfs:label "desire as an interpreted state of the organism"@en ;
+    skos:definition "A desire that is a state of the whole organism, which the organism is in because its behaviour is rightly interpreted as showing the desire."@en .
+
+odsr:DavidsonianInterpretationism odsr:readingClass odsr:InterpretedDesire .
+
+#### 2.12 Caring (a reading of Jaworska) ####
+
+# The kind is odsr:Caring, in the core.
+
+odsr:CaringDesire a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( odsr:Desire odsr:Caring ) ] ;
+    rdfs:label "desire that is caring"@en ;
+    skos:definition "A desire that is a state of caring about someone or something."@en .
+
+odsr:CaringTheory odsr:readingClass odsr:CaringDesire .

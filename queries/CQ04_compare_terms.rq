@@ -1,12 +1,23 @@
 # CQ4: On which axes do two terms take the same position, take different ones, or
 # leave the comparison open? Runs over the audit file and the commitments module.
-# "different, and one rules the other out" needs an odsr:rulesOut record; plain
-# "different" does not mean that the two positions cannot be held together.
+#
+#   same                         one position
+#   one is a case of the other   the wider position includes the narrower one
+#   different                    two positions. It does not follow that both cannot
+#                                be true
+#   open                         one of the terms, or both, does not fix a position
+#   not audited                  nothing is recorded for one of the terms
+#
+# The last column is filled when the axioms behind one term rule out the position of
+# the other (odsr:rulesOut). The record is about that ontology and its own terms. That
+# it excludes the other term needs a further assumption: that the two ontologies mean
+# the same by the position.
+#
 # (BIND instead of VALUES for ?p: rdflib 7.6.0 drops the rows without a match when
 # a VALUES variable is the predicate of an OPTIONAL pattern.)
 PREFIX odsr: <https://w3id.org/ontodesire#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT DISTINCT ?a ?b ?axis ?result ?positionA ?positionB
+SELECT DISTINCT ?a ?b ?axis ?result ?positionA ?positionB ?ifTheyMeanTheSame
 WHERE {
   ?a odsr:commitmentEvidence ?e1 . ?b odsr:commitmentEvidence ?e2 .
   FILTER(isIRI(?a) && isIRI(?b) && STR(?a) < STR(?b))
@@ -17,14 +28,16 @@ WHERE {
           odsr:commitsToCategorialStance)) AS ?p)
   OPTIONAL { ?a ?p ?pa . ?pa rdfs:label ?positionA }
   OPTIONAL { ?b ?p ?pb . ?pb rdfs:label ?positionB }
-  OPTIONAL { ?a odsr:noAttributableCommitmentOn|odsr:deliberatelyUncommittedOn ?x . BIND(true AS ?openA) }
-  OPTIONAL { ?b odsr:noAttributableCommitmentOn|odsr:deliberatelyUncommittedOn ?x . BIND(true AS ?openB) }
-  OPTIONAL { ?a odsr:rulesOut ?pb . BIND(true AS ?xa) }
-  OPTIONAL { ?b odsr:rulesOut ?pa . BIND(true AS ?xb) }
+  BIND(EXISTS { ?a odsr:noAttributableCommitmentOn|odsr:deliberatelyUncommittedOn ?x } AS ?openA)
+  BIND(EXISTS { ?b odsr:noAttributableCommitmentOn|odsr:deliberatelyUncommittedOn ?x } AS ?openB)
+  BIND(BOUND(?pb) && EXISTS { ?pb odsr:isCaseOf* ?wb . ?a odsr:rulesOut ?wb } AS ?aRulesOutB)
+  BIND(BOUND(?pa) && EXISTS { ?pa odsr:isCaseOf* ?wa . ?b odsr:rulesOut ?wa } AS ?bRulesOutA)
   BIND(IF(BOUND(?pa) && BOUND(?pb),
           IF(?pa = ?pb, "same",
-             IF(BOUND(?xa) || BOUND(?xb), "different, and one rules the other out", "different")),
-          IF((BOUND(?pa) || BOUND(?openA)) && (BOUND(?pb) || BOUND(?openB)),
-             "open", "not audited")) AS ?result)
+             IF(EXISTS { ?pa odsr:isCaseOf+ ?pb } || EXISTS { ?pb odsr:isCaseOf+ ?pa },
+                "one is a case of the other", "different")),
+          IF((BOUND(?pa) || ?openA) && (BOUND(?pb) || ?openB), "open", "not audited")) AS ?result)
+  BIND(IF(?aRulesOutB, "the first rules out the second",
+          IF(?bRulesOutA, "the second rules out the first", "")) AS ?ifTheyMeanTheSame)
 }
 ORDER BY ?a ?b ?axis

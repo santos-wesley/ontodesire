@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Run the OntoDesire competency-question queries over the released files
-and write queries/RESULTS.txt. Also reports the triple counts cited in the
-paper (tool: rdflib; version printed in the output header).
+"""Runs the competency questions that have a SPARQL query over the released files
+and writes queries/RESULTS.txt, with the triple counts.
+
+CQ5 and CQ6 need a reasoner: tests/run_requirements.py answers them, and compares
+the answers to the questions with known ones.
 
 Usage:  python3 queries/run_queries.py   (from the repository root)
 """
@@ -15,8 +17,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QDIR = os.path.join(ROOT, "queries")
 OUT = os.path.join(QDIR, "RESULTS.txt")
 
-CORE = ["ontodesire-core.ttl", "ontodesire-commitments.ttl"]
-AUDIT = "commitments-audit.ttl"
+COMMITMENTS, CORE = "ontodesire-commitments.ttl", "ontodesire-core.ttl"
+THEORIES, AUDIT = "ontodesire-theories.ttl", "commitments-audit.ttl"
+# The questions about other ontologies need the audit file and the small module that
+# it imports, as in third-party use. The others are about OntoDesire itself.
+OVER = {"CQ01": [AUDIT, COMMITMENTS], "CQ02": [AUDIT, COMMITMENTS], "CQ04": [AUDIT, COMMITMENTS],
+        "CQ08": [CORE, COMMITMENTS, THEORIES]}
 
 
 def load(files):
@@ -27,33 +33,20 @@ def load(files):
 
 
 def main():
-    g_core = load(CORE)
-    g_all = load(CORE + [AUDIT])
-    # CQ-M4 is computed from the audit file + the commitments module it
-    # imports, exemplifying third-party usage; all other CQs run over the
-    # full merged graph.
-    g_audit = load(["ontodesire-commitments.ttl", AUDIT])
-
-    lines = []
-    lines.append(f"# OntoDesire query results (tool: rdflib {rdflib.__version__})")
-    lines.append(f"Triples core+commitments: {len(g_core)}")
-    lines.append(f"Triples core+commitments+audit: {len(g_all)}")
-    lines.append("")
-
-    for qfile in sorted(glob.glob(os.path.join(QDIR, "CQ-*.rq"))):
+    lines = [f"# OntoDesire query results (rdflib {rdflib.__version__})"]
+    for files in ([COMMITMENTS], [CORE, COMMITMENTS], [CORE, COMMITMENTS, THEORIES], [AUDIT]):
+        lines.append(f"Triples in {' + '.join(files)}: {len(load(files))}")
+    for qfile in sorted(glob.glob(os.path.join(QDIR, "CQ*.rq"))):
         name = os.path.basename(qfile)
-        graph = g_audit if name.startswith("CQ-M4") else g_all
+        files = OVER.get(name[:4], [CORE, COMMITMENTS])
         with open(qfile, encoding="utf-8") as fh:
-            query = fh.read()
-        lines.append(f"== queries/{name} ==")
-        for row in graph.query(query):
-            lines.append(" | ".join("" if v is None else str(v) for v in row))
-        lines.append("")
-
+            result = load(files).query(fh.read())
+        lines += ["", f"== {name} (over {' + '.join(files)}) ==", " | ".join(str(v) for v in result.vars)]
+        lines += [" | ".join("" if v is None else str(v) for v in row) for row in result]
+    text = "\n".join(lines) + "\n"
     with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(lines))
-    print("\n".join(lines))
-    print(f"Wrote {OUT}")
+        fh.write(text)
+    print(text)
 
 
 if __name__ == "__main__":

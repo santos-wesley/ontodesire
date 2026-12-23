@@ -2,10 +2,12 @@
 @prefix odsr: <https://w3id.org/ontodesire#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 ##################################################################
-# OntoDesire SHACL shapes (v0.3.0)
+# OntoDesire SHACL shapes (v0.4.0)
 #
 # Complements the OWL axioms with CLOSED-WORLD validation. Under
 # OWL's open-world assumption, an individual desire lacking an
@@ -14,6 +16,10 @@
 # that commitment declarations target the enumerated individuals
 # of the right axis (annotation properties have no enforceable
 # OWL range, so typos would otherwise pass silently).
+#
+# The lists of positions repeat those of the commitments module, so
+# that the shapes also work on a file that does not include it.
+# tests/run_tests.py (V5) checks that the two are in step.
 #
 # Run:  python3 -m pyshacl -s shapes/ontodesire-shapes.ttl \
 #         -df turtle <data files merged>
@@ -36,7 +42,37 @@ odsr:DesireShape a sh:NodeShape ;
     sh:property [
         sh:path odsr:hasStrength ;
         sh:maxCount 1 ;
-        sh:message "A desire has at most one strength (v0.3.0: strength is optional; comparativists deny cardinal strength)."
+        sh:message "A desire has at most one strength. It need not have one."
+    ] .
+
+#### Completeness of theories ####
+
+odsr:TheoryShape a sh:NodeShape ;
+    sh:targetClass odsr:TheoryOfDesire ;
+    sh:property [
+        sh:path skos:definition ;
+        sh:minCount 1 ;
+        sh:message "A theory needs a definition: what it says that a desire is."
+    ] ;
+    sh:property [
+        sh:path dct:source ;
+        sh:minCount 1 ;
+        sh:message "A theory must name its source (dct:source)."
+    ] ;
+    sh:property [
+        sh:path odsr:belongsToFamily ;
+        sh:minCount 1 ;
+        sh:message "A theory must belong to at least one family."
+    ] ;
+    sh:property [
+        sh:path odsr:treatsAsConstitutive ;
+        sh:minCount 1 ;
+        sh:message "A theory must treat at least one mark as constitutive of desire."
+    ] ;
+    sh:property [
+        sh:path odsr:impliesCategory ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A theory must imply exactly one category for desire."
     ] .
 
 #### Commitment declarations: axis-correct targets ####
@@ -47,7 +83,7 @@ odsr:CommitsToFamilyShape a sh:NodeShape ;
         sh:path odsr:commitsToFamily ;
         sh:in ( odsr:ActionBasedFamily odsr:PleasureBasedFamily odsr:GoodBasedFamily
                 odsr:AttentionBasedFamily odsr:LearningBasedFamily odsr:HolisticFamily ) ;
-        sh:message "commitsToFamily must target one of the six enumerated theory families."
+        sh:message "commitsToFamily must target one of the enumerated theory families."
     ] .
 
 odsr:CommitsToContentStanceShape a sh:NodeShape ;
@@ -55,7 +91,7 @@ odsr:CommitsToContentStanceShape a sh:NodeShape ;
     sh:property [
         sh:path odsr:commitsToContentStance ;
         sh:in ( odsr:StateOfAffairsContent odsr:ObjectContent ) ;
-        sh:message "commitsToContentStance must target one of the two enumerated content stances."
+        sh:message "commitsToContentStance must target one of the enumerated content stances."
     ] .
 
 odsr:CommitsToCategorialStanceShape a sh:NodeShape ;
@@ -63,11 +99,12 @@ odsr:CommitsToCategorialStanceShape a sh:NodeShape ;
     sh:property [
         sh:path odsr:commitsToCategorialStance ;
         sh:in ( odsr:DispositionCategory odsr:BiologicalFunctionCategory
-                odsr:OccurrentFeelingCategory odsr:PerceptualStateCategory
-                odsr:LearningMechanismCategory odsr:CausalRoleStateCategory
-                odsr:MentalMomentCategory odsr:MentalProcessCategory
-                odsr:OccurrentAffectiveEpisodeCategory odsr:DoxasticStateCategory ) ;
-        sh:message "commitsToCategorialStance must target one of the ten enumerated categorial stances."
+                odsr:PerceptualStateCategory odsr:LearningMechanismCategory
+                odsr:CausalRoleStateCategory odsr:OrganismStateCategory
+                odsr:MentalMomentCategory odsr:StateNotProcessCategory
+                odsr:MentalProcessCategory odsr:OccurrentAffectiveEpisodeCategory
+                odsr:DoxasticStateCategory odsr:OccurrentFeelingCategory ) ;
+        sh:message "commitsToCategorialStance must target one of the enumerated categorial stances."
     ] .
 
 odsr:CommitsToStructuralStanceShape a sh:NodeShape ;
@@ -76,8 +113,60 @@ odsr:CommitsToStructuralStanceShape a sh:NodeShape ;
         sh:path odsr:commitsToStructuralStance ;
         sh:in ( odsr:UniversalWorldToMindFit odsr:PropositionsAsStatesOfAffairs
                 odsr:SingleBearer odsr:SatisfactionByStatesOfAffairs
-                odsr:StandingDesiresGenuine ) ;
+                odsr:StandingDesiresGenuine odsr:DesireAsProAttitude
+                odsr:DesireContentBearerDistinct odsr:SomeContent odsr:AtMostOneStrength
+                odsr:StrengthIsMeasurable odsr:StrengthIsTransitive
+                odsr:MeansServeDesires odsr:MeansAreTransitive odsr:NotAboutItself
+                odsr:BeliefMindToWorldFit odsr:ArtificialBearers
+                odsr:DispositionsAreNotOccurrences ) ;
         sh:message "commitsToStructuralStance must target one of the enumerated structural stances."
+    ] .
+
+odsr:CommitsToGenericShape a sh:NodeShape ;
+    sh:targetSubjectsOf odsr:commitsTo ;
+    sh:property [
+        sh:path odsr:commitsTo ;
+        sh:in ( odsr:ActionBasedFamily odsr:PleasureBasedFamily odsr:GoodBasedFamily
+                odsr:AttentionBasedFamily odsr:LearningBasedFamily odsr:HolisticFamily
+                odsr:StateOfAffairsContent odsr:ObjectContent odsr:DispositionCategory
+                odsr:BiologicalFunctionCategory odsr:PerceptualStateCategory
+                odsr:LearningMechanismCategory odsr:CausalRoleStateCategory
+                odsr:OrganismStateCategory odsr:MentalMomentCategory
+                odsr:StateNotProcessCategory odsr:MentalProcessCategory
+                odsr:OccurrentAffectiveEpisodeCategory odsr:DoxasticStateCategory
+                odsr:OccurrentFeelingCategory odsr:UniversalWorldToMindFit
+                odsr:PropositionsAsStatesOfAffairs odsr:SingleBearer
+                odsr:SatisfactionByStatesOfAffairs odsr:StandingDesiresGenuine
+                odsr:DesireAsProAttitude odsr:DesireContentBearerDistinct
+                odsr:SomeContent odsr:AtMostOneStrength odsr:StrengthIsMeasurable
+                odsr:StrengthIsTransitive odsr:MeansServeDesires odsr:MeansAreTransitive
+                odsr:NotAboutItself odsr:BeliefMindToWorldFit odsr:ArtificialBearers
+                odsr:DispositionsAreNotOccurrences ) ;
+        sh:message "commitsTo must target an enumerated family, content stance, categorial stance, or structural stance."
+    ] .
+
+#### What the source excludes ####
+
+odsr:RulesOutShape a sh:NodeShape ;
+    sh:targetSubjectsOf odsr:rulesOut ;
+    sh:property [
+        sh:path odsr:rulesOut ;
+        sh:in ( odsr:ActionBasedFamily odsr:PleasureBasedFamily odsr:GoodBasedFamily
+                odsr:AttentionBasedFamily odsr:LearningBasedFamily odsr:HolisticFamily
+                odsr:StateOfAffairsContent odsr:ObjectContent odsr:DispositionCategory
+                odsr:BiologicalFunctionCategory odsr:PerceptualStateCategory
+                odsr:LearningMechanismCategory odsr:CausalRoleStateCategory
+                odsr:OrganismStateCategory odsr:MentalMomentCategory
+                odsr:StateNotProcessCategory odsr:MentalProcessCategory
+                odsr:OccurrentAffectiveEpisodeCategory odsr:DoxasticStateCategory ) ;
+        sh:message "rulesOut must target an enumerated family, content stance or categorial stance."
+    ] ;
+    sh:property [
+        sh:path odsr:rulesOut ;
+        sh:disjoint odsr:commitsToFamily ;
+        sh:disjoint odsr:commitsToContentStance ;
+        sh:disjoint odsr:commitsToCategorialStance ;
+        sh:message "A term cannot take a position and rule it out."
     ] .
 
 #### Audit-outcome properties: targets must be commitment axes ####
@@ -89,47 +178,65 @@ odsr:OutcomeAxisShape a sh:NodeShape ;
         sh:path [ sh:alternativePath ( odsr:noAttributableCommitmentOn
                                        odsr:deliberatelyUncommittedOn
                                        odsr:declaredBySourceOn ) ] ;
-        sh:in ( odsr:FamilyAxis odsr:ContentStanceAxis
-                odsr:CategorialStanceAxis odsr:StructuralStanceAxis ) ;
+        sh:in ( odsr:FamilyAxis odsr:ContentStanceAxis odsr:CategorialStanceAxis
+                odsr:StructuralStanceAxis ) ;
         sh:message "Audit-outcome properties must target one of the four enumerated commitment axes."
     ] .
 
-odsr:CommitsToGenericShape a sh:NodeShape ;
-    sh:targetSubjectsOf odsr:commitsTo ;
-    sh:property [
-        sh:path odsr:commitsTo ;
-        sh:in ( odsr:ActionBasedFamily odsr:PleasureBasedFamily odsr:GoodBasedFamily
-                odsr:AttentionBasedFamily odsr:LearningBasedFamily odsr:HolisticFamily
-                odsr:StateOfAffairsContent odsr:ObjectContent
-                odsr:DispositionCategory odsr:BiologicalFunctionCategory
-                odsr:OccurrentFeelingCategory odsr:PerceptualStateCategory
-                odsr:LearningMechanismCategory odsr:CausalRoleStateCategory
-                odsr:MentalMomentCategory odsr:MentalProcessCategory
-                odsr:OccurrentAffectiveEpisodeCategory odsr:DoxasticStateCategory
-                odsr:UniversalWorldToMindFit odsr:PropositionsAsStatesOfAffairs
-                odsr:SingleBearer odsr:SatisfactionByStatesOfAffairs
-                odsr:StandingDesiresGenuine ) ;
-        sh:message "commitsTo must target an enumerated family, content stance, categorial stance, or structural stance."
-    ] .
+odsr:FamilyAxisConflictShape a sh:NodeShape ;
+    sh:targetSubjectsOf odsr:commitsToFamily ;
+    sh:not [ sh:path [ sh:alternativePath ( odsr:noAttributableCommitmentOn odsr:deliberatelyUncommittedOn ) ] ;
+             sh:hasValue odsr:FamilyAxis ] ;
+    sh:message "A term cannot take a position on the theory axis and leave it open." .
 
-#### Evidence discipline for external audits ####
+odsr:ContentStanceAxisConflictShape a sh:NodeShape ;
+    sh:targetSubjectsOf odsr:commitsToContentStance ;
+    sh:not [ sh:path [ sh:alternativePath ( odsr:noAttributableCommitmentOn odsr:deliberatelyUncommittedOn ) ] ;
+             sh:hasValue odsr:ContentStanceAxis ] ;
+    sh:message "A term cannot take a position on the content axis and leave it open." .
 
-odsr:AuditEvidenceShape a sh:NodeShape ;
-    sh:targetSubjectsOf odsr:commitsToFamily , odsr:commitsToContentStance ,
-                        odsr:commitsToCategorialStance ;
-    sh:property [
-        sh:path odsr:commitmentEvidence ;
-        sh:minCount 1 ;
-        sh:severity sh:Warning ;
-        sh:message "A commitment declaration should carry quoted evidence (commitmentEvidence)."
-    ] .
+odsr:CategorialStanceAxisConflictShape a sh:NodeShape ;
+    sh:targetSubjectsOf odsr:commitsToCategorialStance ;
+    sh:not [ sh:path [ sh:alternativePath ( odsr:noAttributableCommitmentOn odsr:deliberatelyUncommittedOn ) ] ;
+             sh:hasValue odsr:CategorialStanceAxis ] ;
+    sh:message "A term cannot take a position on the category axis and leave it open." .
 
-odsr:StructuralEvidenceShape a sh:NodeShape ;
-    sh:targetSubjectsOf odsr:commitsToStructuralStance ;
+#### Evidence for every declaration ####
+# The evidence is on the term or, when a term has several declarations that need
+# their own, on an owl:Axiom that annotates the declaration.
+
+odsr:EvidenceShape a sh:NodeShape ;
+    sh:targetSubjectsOf odsr:commitsTo , odsr:commitsToFamily , odsr:commitsToContentStance ,
+                        odsr:commitsToCategorialStance , odsr:commitsToStructuralStance ,
+                        odsr:rulesOut , odsr:noAttributableCommitmentOn , odsr:deliberatelyUncommittedOn ;
     sh:or (
         [ sh:path odsr:commitmentEvidence ; sh:minCount 1 ]
         [ sh:path ( [ sh:inversePath owl:annotatedSource ] odsr:commitmentEvidence ) ;
           sh:minCount 1 ]
     ) ;
     sh:severity sh:Warning ;
-    sh:message "A structural-stance self-declaration should carry quoted evidence, either on the subject or via owl:Axiom annotation (the per-declaration pattern)." .
+    sh:message "A declaration should carry evidence (commitmentEvidence): the passage or the axiom that shows the position." .
+
+#### Deprecated terms ####
+
+odsr:DeprecatedPropertyShape a sh:NodeShape ;
+    sh:targetSubjectsOf odsr:identifiesDesireWith , odsr:partitionedBy ;
+    sh:property [
+        sh:path odsr:identifiesDesireWith ;
+        sh:maxCount 0 ;
+        sh:severity sh:Warning ;
+        sh:message "identifiesDesireWith is deprecated since v0.4.0. Use treatsAsConstitutive."
+    ] ;
+    sh:property [
+        sh:path odsr:partitionedBy ;
+        sh:maxCount 0 ;
+        sh:severity sh:Warning ;
+        sh:message "partitionedBy is deprecated since v0.4.0. Use inFacet."
+    ] .
+
+odsr:DeprecatedCategoryShape a sh:NodeShape ;
+    sh:targetSubjectsOf odsr:commitsToCategorialStance , odsr:commitsTo ;
+    sh:not [ sh:path [ sh:alternativePath ( odsr:commitsToCategorialStance odsr:commitsTo ) ] ;
+             sh:hasValue odsr:OccurrentFeelingCategory ] ;
+    sh:severity sh:Warning ;
+    sh:message "OccurrentFeelingCategory is deprecated since v0.4.0. Use DispositionCategory." .

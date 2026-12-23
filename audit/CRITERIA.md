@@ -1,75 +1,98 @@
-# Audit reconstruction criteria (v0.3.0)
+# Audit criteria (v0.4.0)
 
-This document states the coding criteria under which the commitments in
-`commitments-audit.ttl` were reconstructed, and the outcome vocabulary. It
-exists so that the audit is falsifiable: anyone can re-apply the criteria to
-the quoted evidence and check the coding.
+This document states the criteria under which positions on desire are attributed to
+the terms of other ontologies, in `commitments-audit.ttl`, and to OntoDesire itself.
+It exists so that the audit can be proved wrong: anyone can apply the criteria to
+the quoted evidence again and compare the result.
 
 ## Unit of analysis
 
 One *term* (class or predicate) per source that represents desire or the
 closest cognate conative state, identified by searching the source's labels
 and definitions for "desire", "want", and cognates. For each term, three
-independent axes are coded.
+axes are coded separately: theory, content and category. A fourth, structure, is
+used for OntoDesire's own axioms.
 
 ## Criteria
 
-**C1 — Theory family** (`odsr:commitsToFamily`). Attributable **only if** the
-source's definition or axioms *identify desire itself* with the
-characteristic mark of one family — a definitional identification or
-equivalence ("to desire p is to …", an equivalence axiom, or a genus that IS
-the mark). The following do **not** license family attribution:
+**C1. Theory family** (`odsr:commitsToFamily`). Attributable **only if** the
+source's definition or axioms say what desire itself is in the terms of one
+family: a definitional identification or equivalence ("to desire p is to …", an
+equivalence axiom, or a genus that is what the family says a desire is). The
+following do **not** license the attribution of a family:
 
 - descriptions of desire's *functional role* in an architecture (input to
-  deliberation, driver of decision-making) — compatible with several
-  essence-level theories;
+  deliberation, driver of decision-making), which are compatible with several
+  theories;
 - representation of an *associated state* (e.g. the feeling of desire) rather
-  than desire itself — a scope decision;
-- subclass structure that merely *suggests* a reading without a definitional
-  identification.
+  than desire itself, which is a decision about scope;
+- subclass structure that merely *suggests* a reading.
 
-**C2 — Content stance** (`odsr:commitsToContentStance`). Attributable only if
+**C2. Content** (`odsr:commitsToContentStance`). Attributable only if
 the source's axioms or definitions fix the content kind of the term (e.g. a
-domain/range axiom typing the object as a Formula/state of affairs, or a
-definition quantifying over states of affairs).
+domain or range axiom that types the object as a formula or a state of affairs, or
+a definition that speaks of states of affairs).
 
-**C3 — Categorial stance** (`odsr:commitsToCategorialStance`). Attributable
+**C3. Category** (`odsr:commitsToCategorialStance`). Attributable
 only if the term's placement in the source's own taxonomy, or its explicit
-definition, fixes an ontological category (e.g. subclass of *mental process*,
-*affective representation*, characterization as a causal-functional state).
+definition, fixes an ontological category (e.g. a subclass of *mental process* or
+of *affective representation*). Two categories need more than a name:
 
-**Referent scoping (C2/C3).** When the audited term represents a
+- *A state, as opposed to a process.* The source has to separate the two, by an
+  axiom or a definition. A superclass that is called "mental state" is not enough,
+  because the name is also used as an umbrella for everything mental. OntoDesire
+  uses it so. In COSMO, `MentalState` is a kind of event.
+- *A state with a causal role.* The source has to say that its causes and effects
+  are what makes a state a desire. A description of what desires do in an
+  architecture is not enough, for the same reason as in C1.
+
+**Referent scoping (C2 and C3).** When the audited term represents a
 desire-*cognate* rather than desire itself (e.g. MFOEM's *feeling of desire*,
-MF's *wanting*), C2/C3 attributions code the content kind and category the
-source fixes **for that term's referent** — not a thesis about desire in
-general. Only C1 concerns desire's own essence, which is why an
-associated-state or role representation blocks C1 but not C2/C3. The stance
-labels ("desire as …") name positions in desire's theory space; in audit use
-they are read referent-scoped (this is stated in the vocabulary's
-`skos:definition`s and in each entry's note).
+MF's *wanting*), C2 and C3 attributions code the content kind and category that the
+source fixes **for that term's referent**, and not a thesis about desire in
+general. Only C1 concerns what desire itself is, which is why an
+associated state or a role blocks C1 but not C2 and C3. The labels of the
+positions ("desire as …") are read in this way in the audit.
+
+**C4. Structure** (`odsr:commitsToStructuralStance`). Used for the axioms of
+OntoDesire.
+
+1. An axiom is examined if it mentions `Desire`, one of its superclasses or
+   subclasses, or a property that has one of them in its domain or range. A script
+   makes the list (`tests/axioms.py`).
+2. An examined axiom takes a structural position if it excludes a position that
+   someone holds, or a plausible way of modelling, which has to be named. If not, it
+   is common ground or a definition, and the reason is given.
+
+The result is in `audit/core-axioms.tsv`. The first step is mechanical. The second
+is a judgement.
+
+**Exclusions** (`odsr:rulesOut`). A term rules out a position only by the axioms
+of its source, never by what a text suggests. The record names the axioms. A
+reasoner has to derive the exclusion again (`tests/run_requirements.py`, CQ6),
+through a file in `audit/bridges/` that states which terms of the source are taken
+to match which terms of OntoDesire.
 
 ## Outcomes
 
-Per axis, exactly one of — **each machine-readable**:
+Each axis of each term has exactly one of these outcomes, **each
+machine-readable**. Query CQ2 lists the open axes and tells the last two apart.
 
 | Outcome | Meaning | Machine-readable form |
 |---|---|---|
-| `attributable` | The criterion is met; the coding is asserted with quoted evidence. | a `commitsTo*` triple |
-| `not attributable` | The published text/axioms underdetermine the axis (any *suggested but unattributable* reading goes in the note). | `odsr:noAttributableCommitmentOn <axis>` |
-| `declared-by-source` | The source itself states and argues the commitment. | `odsr:declaredBySourceOn <axis>` alongside the `commitsTo*` triple |
+| Attributable | The criterion is met. The coding is asserted with quoted evidence | a `commitsTo*` triple |
+| Not attributable | The published text and axioms do not settle the axis. A reading that they suggest goes in the note | `odsr:noAttributableCommitmentOn <axis>` |
+| Left open on purpose | The authors say that they take no position | `odsr:deliberatelyUncommittedOn <axis>` |
 
-A source can also *declare its own neutrality* on an axis in one triple:
-`ex:Term odsr:deliberatelyUncommittedOn odsr:FamilyAxis` — OntoDesire's own
-`Desire` class does exactly this for the essence-level axis. Underdetermination
-is therefore a queryable outcome (see CQ-M4), not prose-only.
+If the source itself states and argues for its position, the triple
+`odsr:declaredBySourceOn <axis>` is added to the first.
 
-Findings *outside* the C1–C3 axes (e.g. BDI's `isMotivatedBy some Belief`
+Findings *outside* the C1 to C3 axes (e.g. BDI's `isMotivatedBy some Belief`
 formation axiom) do not receive codings, but are recorded in the entry's
 `commitmentNote` for the maintainers' attention.
 
-**"Not attributable" is a first-class finding.** That a published definition
-does not even determine which theory of desire the resource presupposes is
-the sharpest form of the transparency gap OntoDesire addresses.
+**"Not attributable" is a finding too.** It says that whoever reads the published
+definition cannot tell which position the term takes.
 
 ## Evidence discipline
 
@@ -82,8 +105,8 @@ the sharpest form of the transparency gap OntoDesire addresses.
 
 ## Validation status and maintainer engagement
 
-The coding was performed by the resource author, so it carries the bias of a
-single interpreter. To invite correction, reconstructions are filed with the
+The coding was done by the author of OntoDesire alone. No second person has coded
+the terms. To invite correction, reconstructions are filed with the
 source projects' issue trackers (texts in `audit/issue-drafts/`), and what the
 maintainers answer is quoted in `odsr:commitmentNote`. Status on 2026-12-23:
 

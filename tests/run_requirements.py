@@ -20,10 +20,11 @@ Requires: rdflib, owlready2 (bundles HermiT; needs Java).
 import argparse
 import csv
 import os
+import re
 import subprocess
 import sys
 import tempfile
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from itertools import combinations
 
 import rdflib
@@ -32,7 +33,7 @@ from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "tests"))
-from axioms import desire_axioms  # noqa: E402
+from axioms import axioms, desire_axioms  # noqa: E402
 from reasoning import both, classify, merge, probe, unsatisfiable, without  # noqa: E402
 
 O = rdflib.Namespace("https://w3id.org/ontodesire#")
@@ -111,8 +112,10 @@ def cq3(r):
 
 def cq4(r):
     # Emotion Ontology: feeling of desire < ... < mental process < ... < process. BDI Ontology: as in CQ1.
+    # They differ. That one excludes the other needs an assumption, so it must not be stated without it.
     hit = [x for x in r if {local(x[0]), local(x[1])} == {"MFOEM_000220", "Desire"} and x[2] == "category"]
-    need(hit and hit[0][3].startswith("different"), "MFOEM feeling of desire and BDI Desire: expected 'different' on category")
+    need(hit and hit[0][3] == "different", "MFOEM feeling of desire and BDI Desire: expected 'different' on category")
+    need(len(hit[0]) < 7 or hit[0][6] in ("", "the second rules out the first"), f"unexpected exclusion: {hit[0][6:]}")
 
 
 def cq7(r):
@@ -171,7 +174,8 @@ def one_outcome_per_axis(root):
 
 
 def axioms_accounted_for(root):
-    """audit/core-axioms.tsv lists the axioms on desire, and what it calls declared is declared."""
+    """audit/core-axioms.tsv lists the axioms on desire. What it calls declared is
+    declared, and every declaration names axioms that are in the files."""
     f = path(root, "audit", "core-axioms.tsv")
     need(os.path.exists(f), "no audit/core-axioms.tsv")
     with open(f, encoding="utf-8") as fh:
@@ -180,12 +184,21 @@ def axioms_accounted_for(root):
     need(not actual - names, "axioms not examined: " + "; ".join(sorted(actual - names)[:4]))
     need(not names - actual, "listed, but not in the core: " + "; ".join(sorted(names - actual)[:4]))
     need(all(x["reason"].strip() for x in listed), "an axiom has no reason")
-    g = graph(root, CORE, COMMITMENTS)
-    declared = {local(t) for t in g.objects(None, O.commitsToStructuralStance)}
-    evidenced = {local(g.value(a, OWL.annotatedTarget)) for a in g.subjects(RDF.type, OWL.Axiom)
-                 if g.value(a, O.commitmentEvidence) is not None}
-    used = {x["position"] for x in listed if x["status"] == "declared"}
-    need(used <= declared & evidenced, "called declared, but not declared with evidence: " + ", ".join(sorted(used - (declared & evidenced))))
+    g = graph(root, CORE, COMMITMENTS, THEORIES)
+    every, cited = axioms(g), {}
+    for a in g.subjects(OWL.annotatedProperty, O.commitsToStructuralStance):
+        need((g.value(a, OWL.annotatedSource), O.commitsToStructuralStance, g.value(a, OWL.annotatedTarget)) in g, "evidence for a position that nobody takes")
+        position = local(g.value(a, OWL.annotatedTarget))
+        for part in str(g.value(a, O.commitmentEvidence)).split("; "):
+            quote = re.match(r"skos:definition of (\w+): '(.*)'$", part)
+            real = quote.group(2) in str(g.value(O[quote.group(1)], SKOS.definition)) if quote else part in every
+            need(real, f"{position}: not in the files: {part}")
+            cited.setdefault(position, set()).add(part)
+    bare = {local(t) for t in g.objects(None, O.commitsToStructuralStance)} - set(cited)
+    need(not bare, "positions that name no axiom: " + ", ".join(sorted(bare)))
+    wrong = [x["axiom"] for x in listed if x["status"] == "declared" and x["axiom"] not in cited.get(x["position"], ())]
+    need(not wrong, "called declared, but the declaration does not name the axiom: " + "; ".join(wrong))
+    return f"{len(listed)} axioms examined, {len(cited)} positions declared"
 
 
 def theories_of(g):
@@ -218,9 +231,26 @@ def module_probes(root):
     return unsatisfiable(g) or {"INCONSISTENT"}
 
 
-def bdi_exclusions(args):
+def theses(root, pool, extra=()):
+    """What becomes impossible in the core if every desire is what a theory says?
+    {theory: a call that gives the answer}, one run of the reasoner for each theory."""
+    try:
+        g, r = readings(root)
+    except Fail:
+        return {}
+    for t in extra:
+        g.add(t)
+    text = g.serialize(format="nt")
+    core = {str(c) for c in rdflib.Graph().parse(path(root, CORE), format="turtle").subjects(RDF.type, OWL.Class)}
+
+    def lost(reading):
+        found = unsatisfiable(text + f"<{O.Desire}> <{RDFS.subClassOf}> <{reading}> .\n")
+        return "everything: inconsistent" if found is None else ", ".join(sorted(local(c) for c in found & core))
+    return {local(t): pool.submit(lost, c) for t, c in r.items()}
+
+
+def bdi_exclusions(root, source, assume):
     """Which theories does the BDI Ontology rule out, with and without the further assumption?"""
-    root, source, assume = args
     try:
         _, r = readings(root)
     except Fail as e:
@@ -236,17 +266,17 @@ def bdi_exclusions(args):
     return unsatisfiable(g) or {"INCONSISTENT"}
 
 
-def host_changes(args):
-    """Subsumptions between the terms of a host, with and without the commitments module."""
-    root, source = args
-    def view(paths):
-        r = classify(merge(paths))
-        if r is None:
-            return None
-        own = lambda i: i.startswith(str(O)) or i.startswith("https://w3id.org/ontodesire")
-        return {(c, a) for c, up in r[1].items() if not own(c) for a in up if not own(a)}, {u for u in r[0] if not own(u)}
-    a, b = view([source]), view([source, path(root, COMMITMENTS)])
-    return "inconsistent" if None in (a, b) else (len(a[0]), len(a[0] ^ b[0]) + len(a[1] ^ b[1]))
+def host_view(paths):
+    """Subsumptions between the terms of a host, and its unsatisfiable classes."""
+    r = classify(merge(paths))
+    if r is None:
+        return None
+    own = lambda i: i.startswith("https://w3id.org/ontodesire")
+    return {(c, a) for c, up in r[1].items() if not own(c) for a in up if not own(a)}, {u for u in r[0] if not own(u)}
+
+
+def host_change(alone, merged):
+    return "inconsistent" if None in (alone, merged) else (len(alone[0]), len(alone[0] ^ merged[0]) + len(alone[1] ^ merged[1]))
 
 
 def undeclared(root):
@@ -279,17 +309,27 @@ def identifiers(root):
     lost = [local(s) for s in g.subjects(OWL.deprecated, None)
             if not any((r, None, None) in g for r in g.objects(s, DCTERMS.isReplacedBy))]
     need(not lost, "deprecated without a replacement: " + ", ".join(lost))
-    versions = sorted({str(v) for v in g.objects(None, OWL.versionInfo)} | {"0.3.0"})
-    pages = [v for v in versions if not os.path.exists(path(root, "docs", v, "index.html"))]
-    need(not pages, "no page for the version IRI of " + ", ".join(pages))
+    # w3id.org sends the core, commitments and audit IRIs to the front page and to their
+    # Turtle files, and every other path to the same path in docs/.
+    base, routed = "https://w3id.org/ontodesire", {"", "/commitments", "/audit"}
+    iris = {base + "/0.3.0", base + "/commitments/0.3.0"}
+    for o in g.subjects(RDF.type, OWL.Ontology):
+        iris |= {str(i) for i in (o, *g.objects(o, OWL.versionIRI), *g.objects(o, OWL.priorVersion))}
+    pages = [i for i in sorted(iris) if i[len(base):] not in routed and not os.path.exists(path(root, "docs", *i[len(base) + 1:].split("/"), "index.html"))]
+    need(not pages, "no page for " + ", ".join(p[len(base):] for p in pages))
+    old = [f for f in files if not os.path.exists(path(root, "docs", f)) or open(path(root, "docs", f), encoding="utf-8").read() != open(path(root, f), encoding="utf-8").read()]
+    need(not old, "the published copy is not the same as " + ", ".join(old))
 
 
-def profile(robot, root):
+def profile_violations(robot, *files):
+    """Lines that ROBOT reports against OWL 2 DL for these files, merged."""
     with tempfile.TemporaryDirectory() as td:
         out = path(td, "report.txt")
-        p = subprocess.run(["java", "-jar", robot, "validate-profile", "--profile", "DL", "--input",
-                            path(root, COMMITMENTS), "--output", out], capture_output=True, text=True)
-        need(p.returncode == 0, "ROBOT: outside OWL 2 DL")
+        inputs = [x for f in files for x in ("--input", f)]
+        subprocess.run(["java", "-Xmx1500M", "-jar", robot, "merge", *inputs, "validate-profile", "--profile", "DL", "--output", out], capture_output=True, text=True)
+        need(os.path.exists(out), "ROBOT wrote no report for " + ", ".join(map(os.path.basename, files)))
+        with open(out, encoding="utf-8", errors="replace") as fh:
+            return sum(1 for x in fh if x.strip()) - 1  # the first line is a heading
 
 
 # --- Runner ----------------------------------------------------------------------------
@@ -299,13 +339,18 @@ def run(root, robot):
     src = lambda f: path(HERE, "audit", "sources", f)
     hosts = [(n, src(f)) for n, f in (("BDI Ontology", "fossr-bdi.ttl"), ("MF", "MF.owl"), ("MFOEM", "MFOEM.owl")) if os.path.exists(src(f))]
     results, notes = {}, []
-    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
-        probes = pool.submit(module_probes, root)
-        change = {n: pool.submit(host_changes, (root, f)) for n, f in hosts}
-        bdi = {a: pool.submit(bdi_exclusions, (root, src("fossr-bdi.ttl"), a)) for a in (False, True)} if os.path.exists(src("fossr-bdi.ttl")) else {}
+    # Processes for the three published ontologies, threads for the short runs of HermiT.
+    with ProcessPoolExecutor(max_workers=3) as big, ThreadPoolExecutor(max_workers=4) as small:
+        views = {n: [big.submit(host_view, p) for p in ([f], [f, path(root, COMMITMENTS)])] for n, f in reversed(hosts)}
+        probes = small.submit(module_probes, root)
+        effects = theses(root, small)
+        bdi = {a: small.submit(bdi_exclusions, root, src("fossr-bdi.ttl"), a) for a in (False, True)} if os.path.exists(src("fossr-bdi.ttl")) else {}
         probes = probes.result()
-        change = {n: f.result() for n, f in change.items()}
+        effects = {t: f.result() for t, f in effects.items()}
+        change = {n: host_change(*(f.result() for f in views[n])) for n, _ in hosts}
         bdi = {a: f.result() for a, f in bdi.items()}
+        checked = {n: [small.submit(profile_violations, robot, *p) for p in ([f], [f, path(root, COMMITMENTS)])] for n, f in hosts} if robot else {}
+        alone = small.submit(profile_violations, robot, path(root, COMMITMENTS)) if robot else None
 
     def test(key, f):
         try:
@@ -316,11 +361,12 @@ def run(root, robot):
     def nfr1():
         u = undeclared(root)
         need(not u, "outside OWL 2 DL: used and not declared: " + ", ".join(u))
-        if robot:
-            profile(robot, root)
+        outside = [n for n, (before, after) in checked.items() if after.result() > before.result()]
+        need(not outside, "importing the module adds violations of OWL 2 DL to " + ", ".join(outside))
+        need(not alone or alone.result() <= 0, "the module is outside OWL 2 DL")
         bad = [n for n, c in change.items() if c == "inconsistent" or c[1]]
         need(not bad, "entailments change in: " + ", ".join(bad))
-        return "; ".join(f"{n}: {c[0]} subsumptions, none changed" for n, c in change.items()) + ("" if robot else "; full profile check not run (needs --robot)")
+        return "; ".join(f"{n}: {c[0]} subsumptions, none changed" for n, c in change.items()) + ("; OWL 2 DL: no violation added to any (ROBOT)" if robot else "; full profile check not run (needs --robot)")
 
     def from_probes(f):
         need(not isinstance(probes, str), probes)
@@ -330,6 +376,9 @@ def run(root, robot):
     def nfr2():
         bad = [p[6:] for p in probes if p.startswith("holds-")]
         need(not bad, "no desire can be what these theories say: " + ", ".join(bad))
+        bad = [f"{t} ({lost})" for t, lost in effects.items() if lost]
+        need(not bad, "if every desire is what the theory says, the core loses: " + "; ".join(bad))
+        return f"{len(effects)} theories, each added as a thesis about every desire"
 
     def nfr4():
         core = rdflib.Graph().parse(path(root, CORE), format="turtle")
@@ -376,7 +425,7 @@ def run(root, robot):
         if key == "CQ1" and not own:
             one_outcome_per_axis(root)
         if key == "CQ3" and not own:
-            axioms_accounted_for(root)
+            return axioms_accounted_for(root)
 
     for key in ANSWERS:
         name = OWN_QUERIES.get(key) if own else NEW_QUERIES[key]

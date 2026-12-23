@@ -1,19 +1,19 @@
 # Requirements of OntoDesire 0.4.0, tested on this directory
-[PASS] NFR1 importing the declarations changes nothing in the host: BDI Ontology: 70 subsumptions, none changed; MF: 3562 subsumptions, none changed; MFOEM: 5618 subsumptions, none changed; full profile check not run (needs --robot)
-[FAIL] NFR2 each theory is consistent with the core: no ontodesire-theories.ttl
-[FAIL] NFR3 positions name their evidence, theories their source: 12 theories without a source
-[FAIL] NFR4 no theory is imposed: no ontodesire-theories.ttl
-[FAIL] NFR5 identifiers persist: no page for the version IRI of 0.3.0, 0.4.0
+[PASS] NFR1 importing the declarations changes nothing in the host: BDI Ontology: 70 subsumptions, none changed; MF: 3562 subsumptions, none changed; MFOEM: 5618 subsumptions, none changed; OWL 2 DL: no violation added to any (ROBOT)
+[PASS] NFR2 each theory is consistent with the core: 12 theories, each added as a thesis about every desire
+[PASS] NFR3 positions name their evidence, theories their source
+[PASS] NFR4 no theory is imposed
+[FAIL] NFR5 identifiers persist: no page for /0.3.0, /0.4.0, /audit/0.4.0, /commitments/0.3.0, /commitments/0.4.0, /theories, /theories/0.4.0
 [FAIL] CQ1 position of a term, with the evidence: BDI Desire, category: expected a state as opposed to a process, got 'category takes desire as state type occupying a causal role'
 [FAIL] CQ2 open axes, and who left them open: Toyoshima et al. leave the content open and say so; no such row
-[FAIL] CQ3 positions of OntoDesire itself: that a desire has some content is an axiom of the core and is not declared
+[PASS] CQ3 positions of OntoDesire itself: 60 axioms examined, 17 positions declared
 [PASS] CQ4 comparison of two terms
-[FAIL] CQ5 positions that cannot both hold: no ontodesire-theories.ttl
-[FAIL] CQ6 theories that an ontology rules out: no ontodesire-theories.ttl
-[FAIL] CQ7 constitutive aspects, and theories that share them: the two dispositional theories of action are not there
-[FAIL] CQ8 what a desire is under a theory, and its class: no ontodesire-theories.ttl
+[PASS] CQ5 positions that cannot both hold: 6 pairs cannot both hold: DirectedAttention-HedonicDispositional, DirectedAttention-SimpleActionDispositional, DirectedAttention-SophisticatedActionDispositional, HedonicDispositional-HedonicNeural, HedonicNeural-SimpleActionDispositional, HedonicNeural-SophisticatedActionDispositional
+[FAIL] CQ6 theories that an ontology rules out: recorded in the audit: nothing; derived: DoxasticStateCategory, MentalProcessCategory
+[PASS] CQ7 constitutive aspects, and theories that share them
+[PASS] CQ8 what a desire is under a theory, and its class: 12 theories, one class each
 [PASS] CQ9 objections and answers
 [PASS] CQ10 whose the desire is, and what it is about
 [PASS] CQ11 standing or occurrent
-[FAIL] CQ12 for its own sake or as a means: a father's desire for his child's welfare: expected both
-5 of 17 pass
+[PASS] CQ12 for its own sake or as a means
+13 of 17 pass

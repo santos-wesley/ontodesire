@@ -1,15 +1,62 @@
-# OntoDesire provocation tests (owlready2 0.51, HermiT bundled)
-[PASS] T1 base ontology: expected consistent, got consistent
-[PASS] T2 monofactorial theory with two distinct marks: expected INCONSISTENT, got INCONSISTENT
-[PASS] T3 desire with two distinct bearers: expected INCONSISTENT, got INCONSISTENT
-[PASS] T4 desire both occurrent and standing: expected INCONSISTENT, got INCONSISTENT
-[PASS] T5 unlabelled theory with three distinct marks classified holistic: expected INFERRED holistic, got INFERRED holistic
-[PASS] S1 released files: expected conforms=True, got True
-[PASS] S2 desire with no asserted content: expected conforms=False, got False
-[PASS] S3 commitsToFamily targeting a categorial stance: expected conforms=False, got False
-[PASS] S4 structural-stance self-declaration without evidence: expected conforms=False, got False
+# OntoDesire tests (owlready2 0.51, HermiT bundled)
+[PASS] T1 core and commitments module: expected consistent, got consistent
+[PASS] T2 the same with the theories module: expected consistent, got consistent
+[PASS] T3 monofactorial theory with two distinct marks: expected INCONSISTENT, got INCONSISTENT
+[PASS] T4 unlabelled theory with three distinct marks: expected INFERRED holistic, got INFERRED holistic
+[PASS] T5 the same, written with the deprecated property: expected INFERRED holistic, got INFERRED holistic
+[PASS] T6 desire with two distinct bearers: expected INCONSISTENT, got INCONSISTENT
+[PASS] P1 DesireAsProAttitude: a desire that is not a mental state: expected excluded, got excluded
+[PASS] P2 DesireContentBearerDistinct: a desire that is a content: expected excluded, got excluded
+[PASS] P3 DesireContentBearerDistinct: a desire that is the one who desires: expected excluded, got excluded
+[PASS] P4 SomeContent: a desire about nothing: expected excluded, got excluded
+[PASS] P5 SingleBearer: a desire of nobody: expected excluded, got excluded
+[PASS] P6 SingleBearer: a desire of two: expected excluded, got excluded
+[PASS] P7 UniversalWorldToMindFit: a desire without world-to-mind fit: expected excluded, got excluded
+[PASS] P8 StandingDesiresGenuine: a desire neither occurrent nor standing: expected excluded, got excluded
+[PASS] P9 StandingDesiresGenuine: a desire both occurrent and standing: expected excluded, got excluded
+[PASS] P10 AtMostOneStrength: a desire with two strengths: expected excluded, got excluded
+[PASS] P11 StrengthIsMeasurable: a strength whose degree is not a number: expected excluded, got excluded
+[PASS] P12 StrengthIsTransitive: stronger than what is stronger than a third, and not than the third: expected excluded, got excluded
+[PASS] P13 MeansServeDesires: an instrumental desire that serves no desire: expected excluded, got excluded
+[PASS] P14 MeansAreTransitive: a means to a means to a third, and not to the third: expected excluded, got excluded
+[PASS] P15 NotAboutItself: a desire about itself: expected excluded, got excluded
+[PASS] P16 BeliefMindToWorldFit: a belief without mind-to-world fit: expected excluded, got excluded
+[PASS] P17 SatisfactionByStatesOfAffairs: satisfied by something that is not a state of affairs: expected excluded, got excluded
+[PASS] P18 PropositionsAsStatesOfAffairs: a proposition that is not a state of affairs: expected excluded, got excluded
+[PASS] P19 DispositionsAreNotOccurrences: a disposition that is an occurrence: expected excluded, got excluded
+[PASS] P20 ArtificialBearers: a desire of what is neither a person nor an animal: expected possible, got possible
+[PASS] P21 left open: a desire without a strength: expected possible, got possible
+[PASS] P22 left open: a desire with both directions of fit: expected possible, got possible
+[PASS] P23 left open: a desire for a thing and for something to be the case: expected possible, got possible
+[PASS] P24 left open: a desire that falls under neither kind of content: expected possible, got possible
+[PASS] P25 left open: a desire both intrinsic and instrumental: expected possible, got possible
+[PASS] P26 left open: a desire about a desire and about something else: expected possible, got possible
+[PASS] P27 left open: a desire that is an intention: expected possible, got possible
+[PASS] P  positions without a test: expected none, got none
+[PASS] S1 released files: expected no complaint, got no complaint
+[PASS] S2 desire with no asserted content: expected 'Every desire must have at least one asserted content', got 'Every desire must have at least one asserted content'
+[PASS] S3 commitsToFamily targeting a categorial stance: expected 'commitsToFamily must target', got 'commitsToFamily must target'
+[PASS] S4 a declaration without evidence: expected 'A declaration should carry evidence', got 'A declaration should carry evidence'
+[PASS] S5 a position that is taken and ruled out: expected 'A term cannot take a position and rule it out', got 'A term cannot take a position and rule it out'
+[PASS] S6 a position on an axis that is left open: expected 'A term cannot take a position on the content axis', got 'A term cannot take a position on the content axis'
+[PASS] S7 a position that is ruled out, and another that is taken: expected no complaint, got no complaint
+[PASS] S8 a theory without a source: expected 'A theory must name its source', got 'A theory must name its source'
+[PASS] S9 the deprecated category: expected 'OccurrentFeelingCategory is deprecated', got 'OccurrentFeelingCategory is deprecated'
+[PASS] Q1 episode and process, content: expected same, got same
+[PASS] Q2 episode and process, category: expected one is a case of the other, got one is a case of the other
+[PASS] Q3 episode and trope, category: expected different, got different
+[PASS] Q4 process and state, category: expected different; the second rules out the first, if they mean the same, got different; the second rules out the first, if they mean the same
+[PASS] Q5 episode and state, category: expected different; the second rules out the first, if they mean the same, got different; the second rules out the first, if they mean the same
+[PASS] Q6 episode and process, theory: expected open, got open
+[PASS] Q7 episode and unclear, category: expected open, got open
+[PASS] Q8 state and unclear, category: expected open, got open
+[PASS] Q9 state and unclear, theory: expected open; the first rules out the second, if they mean the same, got open; the first rules out the second, if they mean the same
+[PASS] Q10 episode and state, content: expected not audited, got not audited
 [PASS] V1 core: every class and property in use is declared: expected all declared, got all declared
 [PASS] V2 commitments module: same, on its own: expected all declared, got all declared
 [PASS] V3 audit file: same: expected all declared, got all declared
-[PASS] V4 a borrowed property without declaration: expected UNDECLARED, got UNDECLARED
+[PASS] V4 theories module: same: expected all declared, got all declared
+[PASS] V5 a borrowed property without declaration: expected UNDECLARED, got UNDECLARED
+[PASS] V6 terms without a label or a definition: expected none, got none
+[PASS] V7 lists of the shapes that differ from the vocabulary: expected none, got none
 ALL PASS

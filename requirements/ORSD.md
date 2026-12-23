@@ -68,11 +68,13 @@ OWL 2 DL for the ontology, SHACL for validation and SPARQL for the questions.
 
 ## 6. Requirements
 
-A requirement is met when its test passes. The tests are the next step, and they
-will be run on release 0.3.0 as well. Until then, the last column says only what
-that release is known to lack. Where the release has a query for a question, it
-is judged by that query. Where it has none, the query of 0.4.0 is run on its
-data, and the result is reported apart.
+A requirement is met when its test passes. The tests are in
+`tests/run_requirements.py`. They were written before the model was changed, and
+were run on release 0.3.0 as well (`tests/REQUIREMENTS-0.3.0.txt`). The last column
+says what that release was known to lack when the requirements were written. Where
+the release has a query for a question, it is judged by that query. Where it has
+none, the query of 0.4.0 is run on its data, and the result is reported apart.
+Where each requirement is met is in [decisions.md](decisions.md).
 
 ### 6.1 Non-functional
 
