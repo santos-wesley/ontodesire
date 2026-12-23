@@ -70,7 +70,9 @@ OWL 2 DL for the ontology, SHACL for validation and SPARQL for the questions.
 
 A requirement is met when its test passes. The tests are the next step, and they
 will be run on release 0.3.0 as well. Until then, the last column says only what
-that release is known to lack.
+that release is known to lack. Where the release has a query for a question, it
+is judged by that query. Where it has none, the query of 0.4.0 is run on its
+data, and the result is reported apart.
 
 ### 6.1 Non-functional
 
@@ -92,16 +94,16 @@ with it.
 |---|---|---|---|
 | **UC1** | | | |
 | CQ1 | Which position does a term take on each axis, and which passage or axiom shows it? | `Desire` in the BDI Ontology is a mental state and not a mental process. Two axioms say so: `Desire rdfs:subClassOf MentalState` and `MentalProcess owl:disjointWith MentalState` | A position for "mental state". The release records a causal role instead, which no axiom states |
-| CQ2 | On which axes does a term leave the position open, and did its authors say so? | Toyoshima et al. leave the content open and say so (p. 148). Extended DnS leaves open what a desire is and says so, in the comment on its class | These two cases |
+| CQ2 | On which axes does a term leave the position open, and did its authors say so? | Toyoshima et al. leave the content of desires open and say so: "we remain neutral on the object of desire" (p. 148) | This case |
 | CQ3 | Which positions does OntoDesire itself take, and which axiom carries each? | By its nature this is about OntoDesire. The test checks that every position names an axiom that is in the file | Some positions. That a desire has some content is one |
 | **UC2** | | | |
-| CQ4 | On which axes do two terms take the same position, take different ones, or leave the comparison open? | *Feeling of desire* in the Emotion Ontology is a process, by its superclasses. `Desire` in the BDI Ontology is a mental state, which excludes a process | The query |
+| CQ4 | On which axes do two terms take the same position, take different ones, or leave the comparison open? | *Feeling of desire* in the Emotion Ontology is a process, by its superclasses. `Desire` in the BDI Ontology is a mental state that is not a mental process. They take different positions on this axis. That one excludes the other needs a further assumption: that a mental process in one is a mental process in the other | The query |
 | CQ5 | Can two given positions both hold of the same desire? | That it is a disposition to act and that it is an episode of pleasure: no. In BFO, for example, a disposition is a continuant and an episode is an occurrent, and nothing is both | The classes, and the axiom that separates them |
 | **UC3** | | | |
-| CQ6 | Which theories of desire do the axioms of an ontology rule out? | The BDI Ontology rules out that a desire is a belief, and every theory on which it is a process. Its axioms make beliefs, desires and intentions disjoint | The classes, and the test |
+| CQ6 | Which theories of desire do the axioms of an ontology rule out? | The BDI Ontology rules out that a desire is a belief, because its axioms make beliefs, desires and intentions disjoint, and that a desire is one of its mental processes, which are disjoint from its mental states. That it rules out every theory on which a desire is a process needs the assumption that such processes are among its mental processes. The test states the assumptions it uses | The classes, and the test |
 | **UC4** | | | |
 | CQ7 | Which aspects of desire does each theory treat as constitutive, and which theories share an aspect? | The simple and the sophisticated theory of action share one, a disposition to act. They differ in what the agent believes (Schroeder 2015, section 1.1) | A way to tell those two apart |
-| CQ8 | What kind of thing is a desire under each theory, and which class should someone who accepts the theory use? | Under the theory based on pleasure, a disposition with two parts, to pleasure and to displeasure. Under the theory based on belief in the good, a belief (Toyoshima et al., p. 150) | The classes |
+| CQ8 | What kind of thing is a desire under each theory, and which class should someone who accepts the theory use? | One class for each theory. Under the theory based on pleasure, a disposition. Under the theory based on belief in the good, a belief (Toyoshima et al., p. 150) | The classes |
 | CQ9 | Which objections bear on a theory, and which theory answers them? | The "double fault" objection bears on the sophisticated theory of action, and the teleofunctional theory answers it (Schroeder 2015, section 1.1) | Nothing known |
 | CQ10 | Whose is a given desire, and what is it about? | Schroeder's example (2015, section 2.1): Nora's desire for tea, that she drink a cup of tea in the near future | The query. The data are there |
 | CQ11 | Is a given desire standing or occurrent? | Schroeder's example (2015, section 2.4): Nora's desire to try new kinds of tea is standing | Nothing known |
