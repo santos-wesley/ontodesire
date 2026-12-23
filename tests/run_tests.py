@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""OntoDesire provocation-test suite (v0.3.0).
+"""OntoDesire provocation-test suite (v0.4.0).
 
 Positive check: the released ontology is consistent under HermiT.
 Provocation checks: deliberately ill-formed additions must be DETECTED --
 either as OWL inconsistency (HermiT, via Owlready2) or as SHACL
 non-conformance (pySHACL). A consistency claim is only informative if the
 axioms can in principle be violated; this suite demonstrates that they can.
+Vocabulary checks: every class and property in use is declared, as OWL 2 DL
+requires. This is one condition of the profile, not a full profile check; for
+that, run ROBOT's `validate-profile --profile DL` with the imports mapped to
+the local files.
 
 Usage:  python3 tests/run_tests.py     (from the repository root)
 Requires: rdflib, owlready2 (bundles HermiT; needs Java), pyshacl.
@@ -18,6 +22,7 @@ import tempfile
 import rdflib
 import owlready2
 from pyshacl import validate
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, XSD
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "tests", "RESULTS.txt")
@@ -70,6 +75,31 @@ odsr:testShyDeclarer odsr:commitsToStructuralStance odsr:SingleBearer .
 """, False),
 ]
 
+# --- Vocabulary checks: (name, files to load, declaration to remove, expected) ---
+# Each file is read with the local copy of the module it imports.
+AUDIT_FILES = ["commitments-audit.ttl", "ontodesire-commitments.ttl"]
+VOCAB_TESTS = [
+    ("V1 core: every class and property in use is declared", BASE_FILES, None, "all declared"),
+    ("V2 commitments module: same, on its own", ["ontodesire-commitments.ttl"], None, "all declared"),
+    ("V3 audit file: same", AUDIT_FILES, None, "all declared"),
+    ("V4 a borrowed property without declaration", ["ontodesire-commitments.ttl"], DCTERMS.license, "UNDECLARED"),
+]
+
+
+def undeclared_terms(files, drop=None):
+    g = rdflib.Graph()
+    for f in files:
+        g.parse(os.path.join(ROOT, f), format="turtle")
+    if drop is not None:
+        g.remove((drop, RDF.type, None))
+    builtin = tuple(str(ns) for ns in (RDF, RDFS, OWL, XSD))
+    properties = {OWL.AnnotationProperty, OWL.ObjectProperty, OWL.DatatypeProperty}
+    missing = {p for p in g.predicates() if not str(p).startswith(builtin)
+               and not properties & set(g.objects(p, RDF.type))}
+    missing |= {c for c in g.objects(None, RDF.type) if isinstance(c, rdflib.URIRef)
+                and not str(c).startswith(builtin) and (c, RDF.type, OWL.Class) not in g}
+    return sorted(missing)
+
 
 def merged_graph(extra_ttl=""):
     g = rdflib.Graph()
@@ -82,7 +112,6 @@ def merged_graph(extra_ttl=""):
     # serialization order) try to HTTP-resolve the w3id IRI -- a network
     # dependency that made results nondeterministic and, once the redirect is
     # registered, would silently mix the published module with the local one.
-    from rdflib.namespace import OWL
     g.remove((None, OWL.imports, None))
     return g
 
@@ -125,6 +154,14 @@ def main():
         passed = conforms == expect_conforms
         ok &= passed
         lines.append(f"[{'PASS' if passed else 'FAIL'}] {name}: expected conforms={expect_conforms}, got {conforms}")
+
+    for name, files, drop, expectation in VOCAB_TESTS:
+        missing = undeclared_terms(files, drop)
+        result = "UNDECLARED" if missing else "all declared"
+        passed = result == expectation
+        ok &= passed
+        detail = f" ({', '.join(missing)})" if missing and not passed else ""
+        lines.append(f"[{'PASS' if passed else 'FAIL'}] {name}: expected {expectation}, got {result}{detail}")
 
     lines.append("ALL PASS" if ok else "FAILURES PRESENT")
     with open(OUT, "w", encoding="utf-8", newline="\n") as fh:

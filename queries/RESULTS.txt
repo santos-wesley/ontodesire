@@ -1,6 +1,6 @@
 # OntoDesire query results (tool: rdflib 7.6.0)
-Triples core+commitments: 1043
-Triples core+commitments+audit: 1075
+Triples core+commitments: 1064
+Triples core+commitments+audit: 1098
 
 == queries/CQ-D1_nora_partitions.rq ==
 desire for a state of affairs | by content kind

@@ -83,12 +83,20 @@ the sharpest form of the transparency gap OntoDesire addresses.
 ## Validation status and maintainer engagement
 
 The coding was performed by the resource author, so it carries the bias of a
-single interpreter. As external validation, each reconstruction is being
-filed with the source project's issue tracker (texts in
-`audit/issue-drafts/`); maintainer responses (confirmed / contested / no
-response) will be recorded in `odsr:commitmentNote` in subsequent releases.
-Until those responses arrive, every coding here should be read as a
-documented reconstruction open to correction, not as a settled attribution.
+single interpreter. To invite correction, reconstructions are filed with the
+source projects' issue trackers (texts in `audit/issue-drafts/`), and what the
+maintainers answer is quoted in `odsr:commitmentNote`. Status on 2026-12-23:
+
+| Source | Issue | Filed | Status |
+|---|---|---|---|
+| Emotion Ontology (MFOEM) | [#8](https://github.com/jannahastings/emotion-ontology/issues/8) | 2026-08-21 | open |
+| Mental Functioning Ontology (MF) | [#11](https://github.com/jannahastings/mental-functioning-ontology/issues/11) | 2026-08-21 | open |
+| SUMO | [#614](https://github.com/ontologyportal/sumo/issues/614) | 2026-08-21 | one maintainer response (2026-08-21), consistent with the content coding, silent on the other points; closed 2026-09-24 |
+| BDI Ontology (FOSSR) | not filed | | |
+
+No coding has been confirmed in full by a maintainer. Every coding here should
+be read as a documented reconstruction open to correction, not as a settled
+attribution.
 
 ## v0.2.0 → v0.3.0 recoding log
 

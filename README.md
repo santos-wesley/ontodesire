@@ -14,9 +14,10 @@ for desire — and the **residual commitments the core retains are self-declared
 with the resource's own vocabulary** (dogfooding: OntoDesire passes the audit
 standard it applies to others).
 
-Namespace: `https://w3id.org/ontodesire#` (prefix `odsr:`). Registration of the
-w3id redirect is pending; until it resolves, the ontology is served from this
-repository and its documentation site.
+Namespace: `https://w3id.org/ontodesire#` (prefix `odsr:`). The IRIs of the
+three ontology files below resolve through w3id.org: RDF clients receive the
+Turtle file, browsers the
+[documentation](https://santos-wesley.github.io/ontodesire/).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22037194.svg)](https://doi.org/10.5281/zenodo.22037194)
 
@@ -32,7 +33,8 @@ repository and its documentation site.
 | `audit/retrieve-sources.sh` | Re-retrieves audited sources and records SHA-256 hashes. |
 | `shapes/ontodesire-shapes.ttl` | SHACL shapes: closed-world structural validation + axis-correct commitment declarations. |
 | `queries/` | Six competency-question queries (`CQ-M1`…`CQ-D1`) + `run_queries.py` + `RESULTS.txt`. |
-| `tests/` | Provocation-test suite (`run_tests.py` + `RESULTS.txt`): 5 HermiT tests + 4 SHACL tests. |
+| `tests/` | Provocation-test suite (`run_tests.py` + `RESULTS.txt`): 5 HermiT tests + 4 SHACL tests + 4 vocabulary checks. |
+| `CHANGELOG.md` | What changed in each version. |
 
 ## Declaring a commitment (one triple per axis)
 
@@ -47,8 +49,10 @@ ex:MyDesireClass
 `odsr:commitsTo` and its axis-specific subproperties (`commitsToFamily`,
 `commitsToContentStance`, `commitsToCategorialStance`,
 `commitsToStructuralStance`) are OWL **annotation** properties, and the module
-asserts no logical axioms over host terms: importing it never changes the DL
-profile or entailments over your ontology's terms. Declaring **neutrality** is
+asserts no logical axioms over host terms: importing it leaves an OWL 2 DL
+ontology in OWL 2 DL and does not change the entailments over its terms. (The
+first point holds from v0.4.0 on; v0.3.0 lacked the declarations of the
+Dublin Core and SKOS terms it uses.) Declaring **neutrality** is
 also one triple: `ex:MyDesireClass odsr:deliberatelyUncommittedOn
 odsr:FamilyAxis .` The SHACL shapes validate that each declaration targets an
 enumerated individual of the right axis and carries quoted evidence.
@@ -60,15 +64,18 @@ python3 queries/run_queries.py   # CQ answers + triple counts -> queries/RESULTS
 python3 tests/run_tests.py      # HermiT + SHACL provocation tests -> tests/RESULTS.txt
 ```
 
-- **1043** triples (core + commitments); **1075** with the audit file (rdflib 7.6.0).
+- **1064** triples (core + commitments); **1098** with the audit file (rdflib 7.6.0).
 - Consistent under **HermiT 1.4.3** (via Owlready2 0.51).
 - Provocation tests: a "monofactorial" theory with two distinct marks, a
   desire with two bearers, and an occurrent+standing desire are each detected
   as **inconsistent**; a theory with three distinct marks is **classified as
   holistic by inference**; SHACL flags missing content, axis-mismatched
-  declarations, and evidence-less self-declarations. All 9 tests pass, and the
-  harness is **hermetic** (strips `owl:imports`; no network access), so results
-  are deterministic regardless of w3id registration status.
+  declarations, and evidence-less self-declarations. All 13 tests pass. The
+  suite removes `owl:imports` and reads only the local files, so results do not
+  depend on the network.
+- The three files are within **OWL 2 DL** (ROBOT 1.9.11, with the imports mapped
+  to the local files). The suite checks the condition that v0.3.0 violated:
+  every class and property in use is declared.
 - Third-party audited sources are **not redistributed**; retrieve them with
   `audit/retrieve-sources.sh` (records hashes to `audit/SOURCES.sha256`).
 

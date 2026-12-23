@@ -6,6 +6,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 
 ##################################################################
 # OntoDesire (core module)
@@ -26,9 +27,36 @@
     dct:description "A reference ontology of desire that reifies rival philosophical theories of desire as first-class entities, keeping the Desire class deliberately underdetermined. Includes characteristic marks, objections, the four orthogonal partitions of desire, per-theory categorial stances, and bibliographic anchoring."@en ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source <https://plato.stanford.edu/entries/desire/> ;
-    owl:versionInfo "0.3.0" ;
-    owl:versionIRI <https://w3id.org/ontodesire/0.3.0> ;
+    dct:creator <https://orcid.org/0000-0003-4405-349X> ;
+    vann:preferredNamespacePrefix "odsr" ;
+    vann:preferredNamespaceUri "https://w3id.org/ontodesire#" ;
+    owl:versionInfo "0.4.0" ;
+    owl:versionIRI <https://w3id.org/ontodesire/0.4.0> ;
+    owl:priorVersion <https://w3id.org/ontodesire/0.3.0> ;
     rdfs:comment "For declaring commitments only, import <https://w3id.org/ontodesire/commitments> alone."@en .
+
+##################################################################
+# 0. BORROWED VOCABULARY
+#
+# Terms reused from Dublin Core, SKOS, VANN and FOAF. OWL 2 DL
+# requires every property and class in use to be declared. Up to
+# v0.3.0 these declarations were missing, so the released modules
+# fell outside the profile. tests/ now checks for this.
+##################################################################
+
+dct:creator a owl:AnnotationProperty .
+dct:description a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+dct:source a owl:AnnotationProperty .
+dct:title a owl:AnnotationProperty .
+skos:altLabel a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:note a owl:AnnotationProperty .
+skos:scopeNote a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+foaf:Person a owl:Class .
+foaf:name a owl:DatatypeProperty .
 
 ##################################################################
 # 1. TOP LEVEL

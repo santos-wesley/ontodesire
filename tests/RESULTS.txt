@@ -8,4 +8,8 @@
 [PASS] S2 desire with no asserted content: expected conforms=False, got False
 [PASS] S3 commitsToFamily targeting a categorial stance: expected conforms=False, got False
 [PASS] S4 structural-stance self-declaration without evidence: expected conforms=False, got False
+[PASS] V1 core: every class and property in use is declared: expected all declared, got all declared
+[PASS] V2 commitments module: same, on its own: expected all declared, got all declared
+[PASS] V3 audit file: same: expected all declared, got all declared
+[PASS] V4 a borrowed property without declaration: expected UNDECLARED, got UNDECLARED
 ALL PASS

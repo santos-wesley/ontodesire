@@ -5,6 +5,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 
 ##################################################################
 # OntoDesire Commitments Module
@@ -28,9 +29,33 @@
     dct:description "Lightweight annotation vocabulary for declaring theoretical commitments about desire. Part of OntoDesire."@en ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source <https://plato.stanford.edu/entries/desire/> ;
-    owl:versionInfo "0.3.0" ;
-    owl:versionIRI <https://w3id.org/ontodesire/commitments/0.3.0> ;
+    dct:creator <https://orcid.org/0000-0003-4405-349X> ;
+    vann:preferredNamespacePrefix "odsr" ;
+    vann:preferredNamespaceUri "https://w3id.org/ontodesire#" ;
+    owl:versionInfo "0.4.0" ;
+    owl:versionIRI <https://w3id.org/ontodesire/commitments/0.4.0> ;
+    owl:priorVersion <https://w3id.org/ontodesire/commitments/0.3.0> ;
     rdfs:comment "Import this module alone if you only need to declare or query commitments. The full model lives in <https://w3id.org/ontodesire>."@en .
+
+##################################################################
+# 0. BORROWED VOCABULARY
+#
+# Terms reused from Dublin Core, SKOS and VANN. OWL 2 DL requires
+# every property and class in use to be declared. Up to v0.3.0
+# these declarations were missing, so this module, and any OWL 2 DL
+# ontology importing it, fell outside the profile. tests/ now
+# checks for this.
+##################################################################
+
+dct:creator a owl:AnnotationProperty .
+dct:description a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+dct:source a owl:AnnotationProperty .
+dct:title a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:scopeNote a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
 
 #################### Classes ####################
 
