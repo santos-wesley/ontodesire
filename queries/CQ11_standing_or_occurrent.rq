@@ -1,0 +1,10 @@
+# CQ11: Is a given desire standing or occurrent?
+PREFIX odsr: <https://w3id.org/ontodesire#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?desire ?manifestation
+WHERE {
+  VALUES ?k { odsr:OccurrentDesire odsr:StandingDesire }
+  ?d rdf:type ?k ; rdfs:label ?desire . ?k rdfs:label ?manifestation .
+}
+ORDER BY ?desire

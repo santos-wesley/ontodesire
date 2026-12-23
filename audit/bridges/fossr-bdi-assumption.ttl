@@ -1,0 +1,12 @@
+@prefix odsr: <https://w3id.org/ontodesire#> .
+@prefix bdi:  <https://w3id.org/fossr/ontology/bdi/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# A further assumption, kept apart because the result depends on it: whatever is
+# mental and happens (an episode or a process) is what the BDI Ontology calls a
+# mental process. Neither ontology says so.
+
+[] a owl:Class ;
+   owl:intersectionOf ( odsr:MentalState odsr:Occurrence ) ;
+   rdfs:subClassOf bdi:MentalProcess .

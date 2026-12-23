@@ -1,0 +1,20 @@
+# CQ3: Which positions does OntoDesire itself take, and which axiom carries
+# each? Every declaration carries its own evidence, through owl:Axiom annotation.
+PREFIX odsr: <https://w3id.org/ontodesire#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?subject ?kind ?position ?evidence
+WHERE {
+  VALUES (?p ?kind) {
+    (odsr:commitsToStructuralStance "takes")
+    (odsr:deliberatelyUncommittedOn "leaves open")
+  }
+  ?ax a owl:Axiom ;
+      owl:annotatedSource ?s ;
+      owl:annotatedProperty ?p ;
+      owl:annotatedTarget ?t .
+  FILTER(STRSTARTS(STR(?s), "https://w3id.org/ontodesire#"))
+  ?s rdfs:label ?subject . ?t rdfs:label ?position .
+  OPTIONAL { ?ax odsr:commitmentEvidence ?evidence }
+}
+ORDER BY ?kind ?subject ?position

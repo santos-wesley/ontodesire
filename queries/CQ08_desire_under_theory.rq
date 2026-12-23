@@ -1,0 +1,11 @@
+# CQ8: What kind of thing is a desire under each theory, and which class should
+# someone who accepts the theory use? Runs over the core and the theories module.
+PREFIX odsr: <https://w3id.org/ontodesire#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?theory ?category ?class ?definition
+WHERE {
+  ?t odsr:impliesCategory ?k ; rdfs:label ?theory . ?k rdfs:label ?category .
+  OPTIONAL { ?t odsr:readingClass ?class . ?class skos:definition ?definition }
+}
+ORDER BY ?category ?theory

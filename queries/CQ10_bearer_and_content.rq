@@ -1,0 +1,10 @@
+# CQ10: Whose is a given desire, and what is it about?
+PREFIX odsr: <https://w3id.org/ontodesire#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?desire ?bearer ?content
+WHERE {
+  ?d rdf:type/rdfs:subClassOf* odsr:Desire ; rdfs:label ?desire ;
+     odsr:hasBearer/rdfs:label ?bearer ; odsr:hasContent/rdfs:label ?content .
+}
+ORDER BY ?desire

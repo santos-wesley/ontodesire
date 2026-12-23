@@ -1,0 +1,17 @@
+# CQ2: On which axes does a term leave the position open, and did its authors
+# say so? Runs over the audit file and the commitments module it imports.
+PREFIX odsr: <https://w3id.org/ontodesire#>
+SELECT ?term ?axis ?openBecause ?evidence
+WHERE {
+  VALUES (?q ?openBecause) {
+    (odsr:deliberatelyUncommittedOn  "its authors say so")
+    (odsr:noAttributableCommitmentOn "the source does not settle it")
+  }
+  VALUES (?a ?axis) {
+    (odsr:FamilyAxis           "theory")
+    (odsr:ContentStanceAxis    "content")
+    (odsr:CategorialStanceAxis "category")
+  }
+  ?term ?q ?a ; odsr:commitmentEvidence ?evidence .
+}
+ORDER BY ?openBecause ?term ?axis

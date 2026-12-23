@@ -1,0 +1,38 @@
+# CQ1: Which position does a term take on each axis, and which passage or axiom
+# shows it? Runs over the audit file and the commitments module it imports.
+PREFIX odsr: <https://w3id.org/ontodesire#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?term ?axis ?outcome ?position ?evidence
+WHERE {
+  {
+    VALUES (?p ?axis) {
+      (odsr:commitsToFamily           "theory")
+      (odsr:commitsToContentStance    "content")
+      (odsr:commitsToCategorialStance "category")
+    }
+    ?term ?p ?x . ?x rdfs:label ?position .
+    BIND("takes" AS ?outcome)
+  } UNION {
+    VALUES (?kind ?axis) {
+      (odsr:TheoryFamily     "theory")
+      (odsr:ContentStance    "content")
+      (odsr:CategorialStance "category")
+    }
+    ?term odsr:rulesOut ?x . ?x a ?kind ; rdfs:label ?position .
+    BIND("rules out" AS ?outcome)
+  } UNION {
+    VALUES (?q ?outcome) {
+      (odsr:noAttributableCommitmentOn "not fixed by the source")
+      (odsr:deliberatelyUncommittedOn  "left open by its authors")
+    }
+    VALUES (?a ?axis) {
+      (odsr:FamilyAxis           "theory")
+      (odsr:ContentStanceAxis    "content")
+      (odsr:CategorialStanceAxis "category")
+    }
+    ?term ?q ?a .
+    BIND("" AS ?position)
+  }
+  ?term odsr:commitmentEvidence ?evidence .
+}
+ORDER BY ?term ?axis ?outcome ?position

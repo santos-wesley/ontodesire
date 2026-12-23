@@ -1,0 +1,17 @@
+# CQ12: Is a given desire wanted for its own sake, as a means, or both? A desire
+# that is both gives two rows.
+PREFIX odsr: <https://w3id.org/ontodesire#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?desire ?wanted ?meansTo
+WHERE {
+  VALUES (?k ?wanted) {
+    (odsr:IntrinsicDesire           "for its own sake")
+    (odsr:InstrumentalDesire        "as a means")
+    (odsr:MerelyInstrumentalDesire  "only as a means")
+  }
+  ?d rdf:type ?k ; rdfs:label ?desire .
+  OPTIONAL { ?d odsr:isMeansTo/rdfs:label ?m }
+  BIND(IF(?k = odsr:IntrinsicDesire, "", COALESCE(?m, "")) AS ?meansTo)
+}
+ORDER BY ?desire ?wanted

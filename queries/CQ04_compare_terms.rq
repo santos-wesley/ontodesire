@@ -1,0 +1,30 @@
+# CQ4: On which axes do two terms take the same position, take different ones, or
+# leave the comparison open? Runs over the audit file and the commitments module.
+# "different, and one rules the other out" needs an odsr:rulesOut record; plain
+# "different" does not mean that the two positions cannot be held together.
+# (BIND instead of VALUES for ?p: rdflib 7.6.0 drops the rows without a match when
+# a VALUES variable is the predicate of an OPTIONAL pattern.)
+PREFIX odsr: <https://w3id.org/ontodesire#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?a ?b ?axis ?result ?positionA ?positionB
+WHERE {
+  ?a odsr:commitmentEvidence ?e1 . ?b odsr:commitmentEvidence ?e2 .
+  FILTER(isIRI(?a) && isIRI(?b) && STR(?a) < STR(?b))
+  ?x a odsr:CommitmentAxis . FILTER(?x != odsr:StructuralStanceAxis)
+  BIND(IF(?x = odsr:FamilyAxis, "theory", IF(?x = odsr:ContentStanceAxis, "content", "category")) AS ?axis)
+  BIND(IF(?x = odsr:FamilyAxis, odsr:commitsToFamily,
+       IF(?x = odsr:ContentStanceAxis, odsr:commitsToContentStance,
+          odsr:commitsToCategorialStance)) AS ?p)
+  OPTIONAL { ?a ?p ?pa . ?pa rdfs:label ?positionA }
+  OPTIONAL { ?b ?p ?pb . ?pb rdfs:label ?positionB }
+  OPTIONAL { ?a odsr:noAttributableCommitmentOn|odsr:deliberatelyUncommittedOn ?x . BIND(true AS ?openA) }
+  OPTIONAL { ?b odsr:noAttributableCommitmentOn|odsr:deliberatelyUncommittedOn ?x . BIND(true AS ?openB) }
+  OPTIONAL { ?a odsr:rulesOut ?pb . BIND(true AS ?xa) }
+  OPTIONAL { ?b odsr:rulesOut ?pa . BIND(true AS ?xb) }
+  BIND(IF(BOUND(?pa) && BOUND(?pb),
+          IF(?pa = ?pb, "same",
+             IF(BOUND(?xa) || BOUND(?xb), "different, and one rules the other out", "different")),
+          IF((BOUND(?pa) || BOUND(?openA)) && (BOUND(?pb) || BOUND(?openB)),
+             "open", "not audited")) AS ?result)
+}
+ORDER BY ?a ?b ?axis

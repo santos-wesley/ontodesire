@@ -1,0 +1,11 @@
+@prefix odsr: <https://w3id.org/ontodesire#> .
+@prefix bdi:  <https://w3id.org/fossr/ontology/bdi/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+# Relates terms of the BDI Ontology (FOSSR, v0.5) to OntoDesire, so that a
+# reasoner can say which theories of desire its axioms rule out (requirement CQ6).
+# It says only that the two ontologies speak of the same things under these names.
+# It is a test fixture. No released module imports it.
+
+bdi:Desire owl:equivalentClass odsr:Desire .
+bdi:Belief owl:equivalentClass odsr:Belief .
