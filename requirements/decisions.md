@@ -245,5 +245,7 @@ for every requirement.
 | Test of NFR5 stricter | It looks at the IRI and the version IRI of every ontology, and at the published copies |
 | The reasoner is called directly | It is faster |
 
-The paragraph of ORSD.md on when the tests are run was brought up to date as well. No
-requirement and no known answer has changed since they were published.
+In ORSD.md, the paragraph on when the tests are run was brought up to date, and what it
+says about the LOT methodology was corrected. The literature review was corrected after
+the full texts of seven works were read (its section 2, point 5). No requirement and no
+known answer has changed since they were published.

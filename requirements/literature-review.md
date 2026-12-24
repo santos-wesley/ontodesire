@@ -1,9 +1,10 @@
 # Literature review behind the competency questions
 
 This review supplies the needs from which the requirements of OntoDesire 0.4.0
-are derived. The LOT methodology expects domain experts and users to supply
-them. None were available, so published work takes their place, and this file
-records how it was used.
+are derived. The LOT methodology asks domain experts to take part in this step:
+the ontology engineers write most of the requirements, and experts and users
+validate them (Poveda-Villalón et al. 2022, pp. 3–6). None were available, so
+published work takes their place, and this file records how it was used.
 
 ## 1. Protocol
 
@@ -90,6 +91,13 @@ The 32 works that cite Toyoshima et al. (2020) were screened as well.
 4. **Some works were looked up by name,** because they were already known:
    Jiménez-Ruiz et al. (2011), Khan and Keet (2012), Matentzoglu et al. (2018) and
    Pasin and Motta (2011).
+5. **Seven full texts were read later.** Eight works were first read as abstracts.
+   Seven of them were then read in the full text, and three things changed. Garbacz
+   and Trypuz (2011) was included. De Oliveira et al. (2018) was taken out, because
+   its text is in Portuguese and the protocol admits English only. The description of
+   Lean (2021) in section 5 was corrected: it had made the author's position stronger
+   than it is. Checking the reference of Garbacz and Trypuz (2011) also led to the longer
+   version of their work, from 2013, which was added.
 
 ## 3. Works included
 
@@ -132,20 +140,22 @@ practice. Questions are numbered as in section 4.
 | | | Views "influence and support/contrast each other, and be-supported by arguments" (ms. p. 16) | N | CQ9 |
 | | | On its own classes and relations: "that is where lies the ontological commitment" asked of every user (ms. p. 7) | E | CQ3 |
 | De Giorgis and Gangemi (2022), Exuviae, an ontology for comparing theories | Full text | "possible equivalences, conflicts, and mutual completions may arise" (p. 2) | N | CQ5 |
-| De Oliveira, Siqueira and de Andrade (2018), OntoMotivation | Abstract | On combining two theories of motivation: "the process of unification of these theories has a high degree of association between the concepts studied" | E | CQ7 |
 
 ### C. Reuse and alignment
 
 | Work | Read | Passage | Kind | For |
 |---|---|---|---|---|
-| Borgo and Masolo (2010), the foundations of DOLCE | Abstract | Foundational ontologies "must be mutually transparent by making explicit their ontological stands and formal constraints" | N | CQ1 |
-| | | "whenever a foundational ontology does not make an explicit commitment with respect to an ontological topic, it is assumed that the ontology is consistent with alternative ontological positions in that topic" | N | CQ2, CQ6, NFR2 |
-| | | An ontology should be usable "by describing explicitly the basic assumptions and the formal constraints on which it relies" | N | CQ3 |
+| Borgo and Masolo (2010), the foundations of DOLCE | Full text | Foundational ontologies "must be mutually transparent by making explicit their ontological stands and formal constraints" (p. 279) | N | CQ1 |
+| | | "whenever a foundational ontology does not make an explicit commitment with respect to an ontological topic, it is assumed that the ontology is consistent with alternative ontological positions in that topic" (p. 279) | N | CQ2, CQ6, NFR2 |
+| | | An ontology should be usable "by describing explicitly the basic assumptions and the formal constraints on which it relies" (p. 279) | N | CQ3 |
 | Keet and Khan (2013), mediation between foundational ontologies | Full text | "entities that seem similar fall in contradicting or disjoint classes", which "may cause inconsistencies when performing mapping" (p. 4) | P | CQ5 |
 | Jiménez-Ruiz et al. (2011), compatibility of medical ontologies | Full text | New logical consequences help to "detect inherent incompatibilities between the source ontologies" | N | CQ5, CQ6 |
-| Khan and Keet (2012), ONSET | Abstract | "developers have difficulty with choosing the appropriate foundational ontology, and why" | P | CQ1 |
-| Khan and Keet (2016), ROMULUS | Abstract | "increased the need for a coordinated and structured comparison and elucidation of modelling decisions" | N | CQ4 |
-| Fernández-López et al. (2019), why ontologies are not reused | Abstract | "the heterogeneity between the needed conceptualisation and that of available ontologies, as well as the deficiencies in some of such ontologies (concerning documentation, licensing, etc.) are important obstacles for reusing ontologies" | P | CQ1 |
+| Khan and Keet (2012), ONSET | Full text | "developers have difficulty with choosing the appropriate foundational ontology, and why" (p. 237) | P | CQ1 |
+| | | The table of the commitments of four foundational ontologies has the value "Unclear" for some of those of GFO and SUMO (p. 241) | E | CQ2 |
+| Khan and Keet (2016), ROMULUS | Full text | "increased the need for a coordinated and structured comparison and elucidation of modelling decisions" (p. 19) | N | CQ4 |
+| | | Improvements to a model "may end up to be incompatible if the improvements rest on different philosophical assumptions represented in different foundational ontologies" (p. 19) | P | CQ5 |
+| Fernández-López et al. (2019), why ontologies are not reused | Author's manuscript | "the heterogeneity between the needed conceptualization and that of available ontologies, as well as the deficiencies in some of such ontologies (concerning documentation, licensing, etc.) are important obstacles for reusing ontologies" (ms. p. 1) | P | CQ1 |
+| | | Ontologies "assume different world views". One that imports two of them can hold "a contradiction in the intended meaning of the terms" that a reasoner does not find (ms. p. 7) | P | CQ5 |
 | Halper et al. (2023), guidelines for reuse | Abstract | "reuse comes with its own potential problems involving ontological commitment, granularity, and ambiguity" | P | CQ1, NFR1 |
 | Dumontier and Villanueva-Rosales (2007), ontologies in three layers | Full text | "when faced with overly constrained semantics that one might partially reject, might one instead prefer reduced ontological commitment?" (p. 1) | Q | NFR1, NFR4 |
 
@@ -154,13 +164,15 @@ practice. Questions are numbered as in section 4.
 | Work | Read | Passage | Kind | For |
 |---|---|---|---|---|
 | EmotionML 1.0, W3C Recommendation (2014) | Full text | "Due to the lack of agreement in the community, the EmotionML specification does not preview a single default set which should apply if no set is indicated. Instead, the user MUST explicitly state the set of descriptor names used." (section 3) | N | CQ1 |
+| Garbacz and Trypuz (2011, 2013), a schema in OWL for describing applied ontologies | Authors' manuscripts | On describing where the knowledge in an ontology comes from: "The role of this description is to document the ontological choices made when the ontology was developed", with "special emphasis on the philosophical assumptions and/or implications of a given ontology" (ms. p. 7) | N | CQ1 |
+| | | The list of categories "may be accompanied by the list of the rejected" ones (ms. p. 9). The schema has the properties `acknowledges` and `rejects`, between an ontology and a category (ms. p. 10) | E | CQ6 |
+| | | The schema has flags for what an ontology takes its domain to be, but "an ontology and its documentation may not be specific enough to determine the value" (2013, ms. p. 8) | P | CQ2 |
 | Sánchez-Rada and Iglesias (2013), the Onyx vocabulary | Full text | An analysis records "the emotion model that was used to represent emotions" (p. 5), with the property `usesEmotionModel` | E | CQ1 |
 | Matentzoglu et al. (2018), the MIRO guidelines | Full text | Report "[h]ow the knowledge in the ontology was gathered, sorted, verified" (D.1), and give a deprecation strategy (F.2) and a versioning policy (F.3) | N | NFR3, NFR5 |
 
 **Related work that raises no question of its own:** Ferrario and Oltramari
 (2004), Barton et al. (2018) and Guizzardi et al. (2020), who analyse mental
-states; Garbacz and Trypuz (2011), who define "a schema in which to describe
-applied ontologies of any kind" and of whom only the abstract could be read.
+states.
 
 ## 4. Questions
 
@@ -170,13 +182,13 @@ the full text or in the ontology file.
 
 | ID | Question | Q | N | P | E | Full text | In release 0.3.0 |
 |---|---|---|---|---|---|---|---|
-| CQ1 | Which position does a term take on each axis, and which passage or axiom shows it? | – | 2 | 4 | 1 | 3 of 7 | CQ-M4, kept |
-| CQ2 | On which axes does a term leave the position open, and did its authors say so? | – | 1 | – | 4 | 4 of 5 | Part of CQ-M4 and CQ-M5, now a question of its own |
-| CQ3 | Which positions does OntoDesire itself take, and which axiom carries each? | – | 1 | – | 2 | 2 of 3 | CQ-M5, kept |
-| CQ4 | On which axes do two terms take the same position, take different ones, or leave the comparison open? | 1 | 2 | 1 | 1 | 4 of 5 | New |
-| CQ5 | Can two given positions both hold of the same desire? | – | 3 | 2 | – | 5 of 5 | New |
-| CQ6 | Which theories of desire do the axioms of an ontology rule out? | – | 2 | 2 | – | 3 of 4 | New |
-| CQ7 | Which aspects of desire does each theory treat as constitutive, and which theories share an aspect? | – | 1 | – | 2 | 2 of 3 | CQ-M1, kept |
+| CQ1 | Which position does a term take on each axis, and which passage or axiom shows it? | – | 3 | 4 | 1 | 7 of 8 | CQ-M4, kept |
+| CQ2 | On which axes does a term leave the position open, and did its authors say so? | – | 1 | 1 | 5 | 7 of 7 | Part of CQ-M4 and CQ-M5, now a question of its own |
+| CQ3 | Which positions does OntoDesire itself take, and which axiom carries each? | – | 1 | – | 2 | 3 of 3 | CQ-M5, kept |
+| CQ4 | On which axes do two terms take the same position, take different ones, or leave the comparison open? | 1 | 2 | 1 | 1 | 5 of 5 | New |
+| CQ5 | Can two given positions both hold of the same desire? | – | 3 | 4 | – | 7 of 7 | New |
+| CQ6 | Which theories of desire do the axioms of an ontology rule out? | – | 2 | 2 | 1 | 5 of 5 | New |
+| CQ7 | Which aspects of desire does each theory treat as constitutive, and which theories share an aspect? | – | 1 | – | 1 | 2 of 2 | CQ-M1, kept |
 | CQ8 | What kind of thing is a desire under each theory, and which class should someone who accepts the theory use? | 1 | 1 | – | 1 | 3 of 3 | CQ-M3, extended with the class |
 | CQ9 | Which objections bear on a theory, and which theory answers them? | – | 1 | – | – | 1 of 1 | CQ-M2, kept |
 | CQ10 | Whose is a given desire, and what is it about? | 1 | – | – | – | 1 of 1 | CQ-D1 asked how a desire is classified. It is replaced by CQ10, CQ11 and CQ12 |
@@ -191,9 +203,9 @@ are weak:
 - CQ9 rests on one work, about philosophy in general.
 - CQ11 and CQ12 rest on examples only: works that draw the distinction, not
   works that ask for it.
-- CQ7 rests on three works, none about desire.
+- CQ7 rests on two works, neither about desire.
 - Borgo and Masolo (2010) supports five requirements and is the only source of
-  NFR2. Only its abstract was read.
+  NFR2.
 
 **What happened to the draft list**
 
@@ -225,7 +237,7 @@ second order, or whether it is innate. The ontology has terms for both.
 | Position | Source | What follows |
 |---|---|---|
 | Philosophical differences can be set aside. "[C]ertain aspects of the underlying philosophies of each foundational ontology have been ignored, because else it would result in few or no alignments", and in practice "they are less pressing issues" | Keet and Khan (2013), p. 4 | Declaring is optional, and a difference in position is information for whoever aligns, not a veto |
-| Commitments cannot be read off an ontology. Local and practical factors "prevent us from straightforwardly reading metaphysical conclusions" from bio-ontologies | Lean (2021), abstract | The audit records a position only when a passage or an axiom fixes it. "Not attributable" is an ordinary result |
+| What an ontology assumes cannot simply be read off it. Local and practical factors "prevent us from straightforwardly reading metaphysical conclusions" from bio-ontologies. Lean does not reject the exercise: the factors are "things to take into account", and bio-ontologies are "a rich and untapped well of resources" | Lean (2021), ms. pp. 1, 3 and 5 | The audit records a position only when a passage or an axiom fixes it. "Not attributable" is an ordinary result |
 | Ontologies are not about theories. They "typically seek to represent knowledge about the world, rather than theories about it" | Hale et al. (2020), p. 3 | Theories are individuals that people talk about. Classes for desires are in a separate module |
 | Philosophical content resists formalisation. One such proposal "would be extremely difficult" to implement | Gomułka (2024), p. 3 | OntoDesire records what kind of thing each theory takes a desire to be, not the whole theory |
 | Layers can do the work of a declaration, by keeping contested axioms apart | Dumontier and Villanueva-Rosales (2007) | Adopted for the theories (NFR4). It does not tell a reader which position a term takes |
@@ -242,8 +254,9 @@ second order, or whether it is innate. The ontology has terms for both.
 
 - One author is responsible for the review. The passages above are given so that
   they can be checked.
-- Eight of the works named here were read only as abstracts, seven of them
-  included and one not (Garbacz and Trypuz).
+- One of the works included was read only as an abstract: Halper et al. (2023).
+  Garbacz and Trypuz (2013) was read in a copy that the authors made in 2011, and not
+  in the published version.
 - Only the first results of each query were screened, in one language.
 - Published work shows that a question matters to someone. It does not show that
   the people who would use OntoDesire ask it. No user or domain expert has been
@@ -262,6 +275,7 @@ second order, or whether it is innate. The ontology has terms for both.
 - Fernández-López, M., Poveda-Villalón, M., Suárez-Figueroa, M. C. and Gómez-Pérez, A. (2019). Why are ontologies not reused across the same domain? *Journal of Web Semantics* 57, 100492. doi:10.1016/j.websem.2018.12.010
 - Ferrario, R. and Oltramari, A. (2004). Towards a computational ontology of mind. *FOIS 2004*, 287–297.
 - Garbacz, P. and Trypuz, R. (2011). A metaontology for ontological engineering: a philosophers' perspective. 16–27. doi:10.3233/978-1-60750-785-7-16
+- Garbacz, P. and Trypuz, R. (2013). A metaontology for applied ontology. *Applied Ontology* 8(1), 1–30. doi:10.3233/AO-130120
 - Gomułka, J. (2024). Wittgenstein ontology: representing the philosophical content of Wittgenstein's Nachlass. CEUR-WS 3882.
 - Guizzardi, R., Carneiro, B. G., Porello, D. and Guizzardi, G. (2020). A core ontology on decision making. *ONTOBRAS 2020*, CEUR-WS 2728, 9–21.
 - Hale, J. et al. (2020). An ontology-based modelling system (OBMS) for representing behaviour change theories applied to 76 theories. *Wellcome Open Research* 5, 177. doi:10.12688/wellcomeopenres.16121.1
@@ -274,6 +288,7 @@ second order, or whether it is innate. The ontology has terms for both.
 - López-Gil, J.-M., Gil, R. and García, R. (2016). Web ontologies to categorialy structure reality. *Frontiers in Psychology* 7, 551. doi:10.3389/fpsyg.2016.00551
 - Matentzoglu, N., Malone, J., Mungall, C. and Stevens, R. (2018). MIRO: guidelines for minimum information for the reporting of an ontology. *Journal of Biomedical Semantics* 9, 6. doi:10.1186/s13326-017-0172-7
 - Pasin, M. and Motta, E. (2011). Ontological requirements for annotation and navigation of philosophical resources. *Synthese* 182(2), 235–267. doi:10.1007/s11229-009-9660-3
+- Poveda-Villalón, M., Fernández-Izquierdo, A., Fernández-López, M. and García-Castro, R. (2022). LOT: an industrial oriented ontology engineering framework. *Engineering Applications of Artificial Intelligence* 111, 104755. doi:10.1016/j.engappai.2022.104755
 - Sánchez-Rada, J. F. and Iglesias, C. A. (2013). Onyx: describing emotions on the web of data. CEUR-WS 1096.
 - Toyoshima, F., Barton, A. and Grenier, O. (2020). Foundations for an ontology of belief, desire and intention. *FOIS 2020*, 140–154. doi:10.3233/FAIA200667
 - Zuppiroli, S. et al. (2026). The Belief–Desire–Intention ontology for modelling mental reality and agency. *Journal of Web Semantics* 90, 100885. doi:10.1016/j.websem.2026.100885. Read as arXiv:2511.17162.

@@ -113,13 +113,14 @@ with it.
 
 CQ5 and CQ6 are answered with a reasoner, the others with SPARQL.
 
-The LOT template also has a glossary of terms, which it makes optional when the
-requirements are given in tables, as they are here.
+The LOT template also has an optional glossary of terms with their frequencies. It is
+left out here.
 
 ## 7. How the requirements were obtained
 
-LOT expects domain experts and users to supply the requirements and to validate
-them. None were available. Three sources took their place:
+LOT asks domain experts to take part in this step: the ontology engineers write
+most of the requirements, and experts and users validate them (Poveda-Villalón et
+al. 2022, section 3.1). None were available. Three sources took their place:
 
 1. what release 0.3.0 says it is for, and what it is known not to do;
 2. comments received on that release;
