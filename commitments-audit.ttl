@@ -47,6 +47,8 @@
 #   SUMO   Merge.kif, github.com/ontologyportal/sumo
 #          (commit 4444031ad0c1643a9fa6808c35e5f47ecd7f1e3a)
 #   BDI    https://w3id.org/fossr/ontology/bdi       (v0.5)
+#          and the article that presents it: Zuppiroli et al.
+#          (2026), doi:10.1016/j.websem.2026.100885
 ##################################################################
 
 <https://w3id.org/ontodesire/audit> a owl:Ontology ;
@@ -95,10 +97,11 @@ sumo:desires
 bdi:Desire
     odsr:commitsToContentStance odsr:StateOfAffairsContent ;
     odsr:commitsToCategorialStance odsr:StateNotProcessCategory ;
+    odsr:declaredBySourceOn odsr:CategorialStanceAxis ;
     odsr:rulesOut odsr:MentalProcessCategory , odsr:DoxasticStateCategory ;
     odsr:noAttributableCommitmentOn odsr:FamilyAxis ;
-    odsr:commitmentEvidence "Category: Desire rdfs:subClassOf MentalState; MentalProcess owl:disjointWith MentalState. Content: MentalState rdfs:subClassOf MentalEntity; MentalEntity rdfs:subClassOf [refersTo some WorldState]; refersTo rdfs:range WorldState, described as what 'links a MentalEntity (e.g. belief, desire, intention) to the WorldState it is about'. Rules out a mental process: MentalProcess owl:disjointWith MentalState. Rules out a belief: owl:AllDisjointClasses ( Belief Desire Intention ). Definition: 'The Desire class represents a motivational mental state of an agent [...] unlike intentions, they do not imply a commitment to act. Desires serve as the driving force behind an agent's decision-making process.'" ;
-    odsr:commitmentNote "Undeclared. Category: a state, as opposed to a process, because the ontology separates the two by an axiom. It also has a class for the processes that form and change desires (DesireProcess). Theory NOT attributable under C1: the definition says what desires do in the decisions of an agent, and not that this is what makes a state a desire. The exclusions are derived again by a reasoner. That the ontology also rules out every theory on which a desire is a process needs a further assumption, that such processes are among its mental processes (audit/bridges/fossr-bdi-assumption.ttl). Outside the axes: by the axiom [isMotivatedBy some Belief], every desire is motivated by a belief, which can be contested for basic desires. It is recorded here for the maintainers." .
+    odsr:commitmentEvidence "Category: Desire rdfs:subClassOf MentalState; MentalProcess owl:disjointWith MentalState. The article on the ontology says: 'mental states are treated as endurants, while the cognitive activities that produce or modify them (e.g., belief formation, intention adoption) are modelled as perdurants. This modelling approach supports the explicit representation of causal dependencies' (Zuppiroli et al. 2026, p. 4). Content: MentalState rdfs:subClassOf MentalEntity; MentalEntity rdfs:subClassOf [refersTo some WorldState]; refersTo rdfs:range WorldState, described as what 'links a MentalEntity (e.g. belief, desire, intention) to the WorldState it is about'. The same description says of mental states: 'they are always directed toward or concerned with some state of the world, whether actual, possible, or hypothetical'. Rules out a mental process: MentalProcess owl:disjointWith MentalState. Rules out a belief: owl:AllDisjointClasses ( Belief Desire Intention ). Definition: 'The Desire class represents a motivational mental state of an agent [...] unlike intentions, they do not imply a commitment to act. Desires serve as the driving force behind an agent's decision-making process.'" ;
+    odsr:commitmentNote "The category is declared by the source, in the article on the ontology: a state, as opposed to a process. The ontology also separates the two by an axiom. The content is stated in the file, without a reason for the position, and so is not recorded as declared. It also has a class for the processes that form and change desires (DesireProcess). Theory NOT attributable under C1: the definition says what desires do in the decisions of an agent, and not that this is what makes a state a desire. The exclusions are derived again by a reasoner. That the ontology also rules out every theory on which a desire is a process needs a further assumption, that such processes are among its mental processes (audit/bridges/fossr-bdi-assumption.ttl). Outside the axes: by the axiom [isMotivatedBy some Belief], every desire is motivated by a belief, which can be contested for basic desires. It is recorded here for the maintainers." .
 
 #### UFO-C -- paper-based (proxy IRI; commitments from publications, not files) ####
 

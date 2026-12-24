@@ -85,7 +85,17 @@ machine-readable**. Query CQ2 lists the open axes and tells the last two apart.
 | Left open on purpose | The authors say that they take no position | `odsr:deliberatelyUncommittedOn <axis>` |
 
 If the source itself states and argues for its position, the triple
-`odsr:declaredBySourceOn <axis>` is added to the first.
+`odsr:declaredBySourceOn <axis>` is added to the first. To argue for a position is to
+give a reason for it. A statement without a reason is evidence for the coding, and not a
+declaration. On content there are two such cases: the documentation of `desires` in
+SUMO, and the comment on `refersTo` in the BDI Ontology, which says why the property is
+needed, but not why a desire has to be about a state of the world.
+
+For three of the four ontologies whose files were audited, an article by their authors
+was consulted as well: [Zuppiroli et al. (2026)](https://doi.org/10.1016/j.websem.2026.100885)
+for the BDI Ontology, [Hastings et al. (2012)](https://philarchive.org/rec/HASRMF) for MF
+and [Hastings et al. (2011)](https://ceur-ws.org/Vol-833/paper10.pdf) for MFOEM. The last
+two do not discuss the audited terms. For SUMO, the documentation in the file was used.
 
 Findings *outside* the C1 to C3 axes (e.g. BDI's `isMotivatedBy some Belief`
 formation axiom) do not receive codings, but are recorded in the entry's
@@ -138,6 +148,7 @@ attribution.
 | bdi:Desire, category | CausalRoleStateCategory | StateNotProcessCategory | C3: two axioms separate states from processes. The causal role came from a description of what desires do, which does not say that this is what makes a state a desire. |
 | bdi:Desire, content | nothing recorded | StateOfAffairsContent | C2: every mental entity refers to a world state, by an axiom on `MentalEntity` and the range of `refersTo`. |
 | bdi:Desire, exclusions | nothing recorded | rules out MentalProcessCategory and DoxasticStateCategory | Derived by a reasoner from two disjointness axioms. |
+| bdi:Desire, declaration | "Undeclared" | category **declared by the source** | The article on the ontology says that mental states are "endurants", and the activities that change them "perdurants", and gives a reason (Zuppiroli et al. 2026, p. 4). |
 | sumo:desires, category | nothing recorded | **not attributable** | C3: the term is a relation, and nothing says what kind of thing the desire is. |
 | Toyoshima et al. (2020), dispositional and occurrent desire | no entry | DispositionCategory and MentalProcessCategory, both declared by the source; content **left open on purpose**; theory **not attributable** | New, paper-based. |
 | MFOEM:000220, MF:0000045, UFO-C Desire | | unchanged | The evidence for MFOEM:000220 now gives its superclasses up to *process*. |

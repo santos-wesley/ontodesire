@@ -66,7 +66,8 @@ model was changed. The reasons for each change are in
 
 - **Audit codings.** The desire of the BDI Ontology is a state, as opposed to a
   process, instead of a state with a causal role. Its content and what it rules out
-  are recorded. The category of `sumo:desires` is recorded as not attributable. Two
+  are recorded. The category is recorded as declared by the source, which 0.3.0
+  denied. The category of `sumo:desires` is recorded as not attributable. Two
   new entries for Toyoshima, Barton and Grenier (2020). See the recoding log in
   `audit/CRITERIA.md`.
 
