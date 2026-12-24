@@ -154,6 +154,9 @@ of the mapping they depend on.
 
 ## What the results cannot show
 
+- That an ontology is at fault. To exclude a theory is not a defect. It is reasonable for
+  an ontology of emotions to treat a feeling as a process, and none of the seven
+  ontologies was made to choose between theories of desire.
 - That the authors of an ontology reject a theory. An exclusion can follow from choices
   that were made for other reasons, such as the use of an upper ontology.
 - That an ontology supports the theories that it does not exclude.
