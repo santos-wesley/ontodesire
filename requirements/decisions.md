@@ -236,6 +236,7 @@ for every requirement.
 
 | Change | Reason |
 |---|---|
+| Query CQ1 extended | It also says when the source itself declares the position. A query of 0.3.0 did, and the first version of this one did not |
 | Query CQ7 corrected | It stopped with an error for a theory that shares no aspect with another one. No theory had such data before the model was changed, so nothing showed it |
 | Query CQ4 rewritten | For a term that left an axis open, it could take what the term rules out for its position. It also gave as a fact an exclusion that depends on an assumption, against what the requirement says |
 | Test of CQ4 stricter | It compares the whole answer, and not only how it starts |

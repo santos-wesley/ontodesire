@@ -1,17 +1,18 @@
 # CQ1: Which position does a term take on each axis, and which passage or axiom
-# shows it? Runs over the audit file and the commitments module it imports.
+# shows it? The answer also says when the source itself declares the position.
+# Runs over the audit file and the commitments module it imports.
 PREFIX odsr: <https://w3id.org/ontodesire#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?term ?axis ?outcome ?position ?evidence
 WHERE {
   {
-    VALUES (?p ?axis) {
-      (odsr:commitsToFamily           "theory")
-      (odsr:commitsToContentStance    "content")
-      (odsr:commitsToCategorialStance "category")
+    VALUES (?p ?axis ?declaredOn) {
+      (odsr:commitsToFamily           "theory"   odsr:FamilyAxis)
+      (odsr:commitsToContentStance    "content"  odsr:ContentStanceAxis)
+      (odsr:commitsToCategorialStance "category" odsr:CategorialStanceAxis)
     }
     ?term ?p ?x . ?x rdfs:label ?position .
-    BIND("takes" AS ?outcome)
+    BIND(IF(EXISTS { ?term odsr:declaredBySourceOn ?declaredOn }, "takes, and its source says so", "takes") AS ?outcome)
   } UNION {
     VALUES (?kind ?axis) {
       (odsr:TheoryFamily     "theory")
